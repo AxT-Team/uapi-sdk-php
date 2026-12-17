@@ -1148,6 +1148,7 @@ class MiscApi
      * @param  string|null $year 按年查询时填写这个参数，例如查某一年。格式：&#x60;YYYY&#x60;。和 &#x60;date&#x60;、&#x60;month&#x60; 三选一。 (optional)
      * @param  string|null $timezone 时区名称，默认 Asia/Shanghai。 (optional, default to 'Asia/Shanghai')
      * @param  string|null $holiday_type 节日筛选类型，默认 all。 (optional, default to 'all')
+     * @param  string|null $region 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region&#x3D;HK。 (optional, default to 'CN')
      * @param  bool|null $include_nearby 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。 (optional, default to false)
      * @param  int|null $nearby_limit 返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby&#x3D;true 生效。 (optional, default to 7)
      * @param  bool|null $exclude_past 传 true 时，会过滤今天之前已经过去的节日。默认 false。 (optional, default to false)
@@ -1157,9 +1158,9 @@ class MiscApi
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetMiscHolidayCalendar200Response|\OpenAPI\Client\Model\GetMiscHolidayCalendar400Response
      */
-    public function getMiscHolidayCalendar($date = null, $month = null, $year = null, $timezone = 'Asia/Shanghai', $holiday_type = 'all', $include_nearby = false, $nearby_limit = 7, $exclude_past = false, string $contentType = self::contentTypes['getMiscHolidayCalendar'][0])
+    public function getMiscHolidayCalendar($date = null, $month = null, $year = null, $timezone = 'Asia/Shanghai', $holiday_type = 'all', $region = 'CN', $include_nearby = false, $nearby_limit = 7, $exclude_past = false, string $contentType = self::contentTypes['getMiscHolidayCalendar'][0])
     {
-        list($response) = $this->getMiscHolidayCalendarWithHttpInfo($date, $month, $year, $timezone, $holiday_type, $include_nearby, $nearby_limit, $exclude_past, $contentType);
+        list($response) = $this->getMiscHolidayCalendarWithHttpInfo($date, $month, $year, $timezone, $holiday_type, $region, $include_nearby, $nearby_limit, $exclude_past, $contentType);
         return $response;
     }
 
@@ -1173,6 +1174,7 @@ class MiscApi
      * @param  string|null $year 按年查询时填写这个参数，例如查某一年。格式：&#x60;YYYY&#x60;。和 &#x60;date&#x60;、&#x60;month&#x60; 三选一。 (optional)
      * @param  string|null $timezone 时区名称，默认 Asia/Shanghai。 (optional, default to 'Asia/Shanghai')
      * @param  string|null $holiday_type 节日筛选类型，默认 all。 (optional, default to 'all')
+     * @param  string|null $region 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region&#x3D;HK。 (optional, default to 'CN')
      * @param  bool|null $include_nearby 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。 (optional, default to false)
      * @param  int|null $nearby_limit 返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby&#x3D;true 生效。 (optional, default to 7)
      * @param  bool|null $exclude_past 传 true 时，会过滤今天之前已经过去的节日。默认 false。 (optional, default to false)
@@ -1182,9 +1184,9 @@ class MiscApi
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetMiscHolidayCalendar200Response|\OpenAPI\Client\Model\GetMiscHolidayCalendar400Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getMiscHolidayCalendarWithHttpInfo($date = null, $month = null, $year = null, $timezone = 'Asia/Shanghai', $holiday_type = 'all', $include_nearby = false, $nearby_limit = 7, $exclude_past = false, string $contentType = self::contentTypes['getMiscHolidayCalendar'][0])
+    public function getMiscHolidayCalendarWithHttpInfo($date = null, $month = null, $year = null, $timezone = 'Asia/Shanghai', $holiday_type = 'all', $region = 'CN', $include_nearby = false, $nearby_limit = 7, $exclude_past = false, string $contentType = self::contentTypes['getMiscHolidayCalendar'][0])
     {
-        $request = $this->getMiscHolidayCalendarRequest($date, $month, $year, $timezone, $holiday_type, $include_nearby, $nearby_limit, $exclude_past, $contentType);
+        $request = $this->getMiscHolidayCalendarRequest($date, $month, $year, $timezone, $holiday_type, $region, $include_nearby, $nearby_limit, $exclude_past, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1279,6 +1281,7 @@ class MiscApi
      * @param  string|null $year 按年查询时填写这个参数，例如查某一年。格式：&#x60;YYYY&#x60;。和 &#x60;date&#x60;、&#x60;month&#x60; 三选一。 (optional)
      * @param  string|null $timezone 时区名称，默认 Asia/Shanghai。 (optional, default to 'Asia/Shanghai')
      * @param  string|null $holiday_type 节日筛选类型，默认 all。 (optional, default to 'all')
+     * @param  string|null $region 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region&#x3D;HK。 (optional, default to 'CN')
      * @param  bool|null $include_nearby 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。 (optional, default to false)
      * @param  int|null $nearby_limit 返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby&#x3D;true 生效。 (optional, default to 7)
      * @param  bool|null $exclude_past 传 true 时，会过滤今天之前已经过去的节日。默认 false。 (optional, default to false)
@@ -1287,9 +1290,9 @@ class MiscApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getMiscHolidayCalendarAsync($date = null, $month = null, $year = null, $timezone = 'Asia/Shanghai', $holiday_type = 'all', $include_nearby = false, $nearby_limit = 7, $exclude_past = false, string $contentType = self::contentTypes['getMiscHolidayCalendar'][0])
+    public function getMiscHolidayCalendarAsync($date = null, $month = null, $year = null, $timezone = 'Asia/Shanghai', $holiday_type = 'all', $region = 'CN', $include_nearby = false, $nearby_limit = 7, $exclude_past = false, string $contentType = self::contentTypes['getMiscHolidayCalendar'][0])
     {
-        return $this->getMiscHolidayCalendarAsyncWithHttpInfo($date, $month, $year, $timezone, $holiday_type, $include_nearby, $nearby_limit, $exclude_past, $contentType)
+        return $this->getMiscHolidayCalendarAsyncWithHttpInfo($date, $month, $year, $timezone, $holiday_type, $region, $include_nearby, $nearby_limit, $exclude_past, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1307,6 +1310,7 @@ class MiscApi
      * @param  string|null $year 按年查询时填写这个参数，例如查某一年。格式：&#x60;YYYY&#x60;。和 &#x60;date&#x60;、&#x60;month&#x60; 三选一。 (optional)
      * @param  string|null $timezone 时区名称，默认 Asia/Shanghai。 (optional, default to 'Asia/Shanghai')
      * @param  string|null $holiday_type 节日筛选类型，默认 all。 (optional, default to 'all')
+     * @param  string|null $region 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region&#x3D;HK。 (optional, default to 'CN')
      * @param  bool|null $include_nearby 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。 (optional, default to false)
      * @param  int|null $nearby_limit 返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby&#x3D;true 生效。 (optional, default to 7)
      * @param  bool|null $exclude_past 传 true 时，会过滤今天之前已经过去的节日。默认 false。 (optional, default to false)
@@ -1315,10 +1319,10 @@ class MiscApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getMiscHolidayCalendarAsyncWithHttpInfo($date = null, $month = null, $year = null, $timezone = 'Asia/Shanghai', $holiday_type = 'all', $include_nearby = false, $nearby_limit = 7, $exclude_past = false, string $contentType = self::contentTypes['getMiscHolidayCalendar'][0])
+    public function getMiscHolidayCalendarAsyncWithHttpInfo($date = null, $month = null, $year = null, $timezone = 'Asia/Shanghai', $holiday_type = 'all', $region = 'CN', $include_nearby = false, $nearby_limit = 7, $exclude_past = false, string $contentType = self::contentTypes['getMiscHolidayCalendar'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetMiscHolidayCalendar200Response';
-        $request = $this->getMiscHolidayCalendarRequest($date, $month, $year, $timezone, $holiday_type, $include_nearby, $nearby_limit, $exclude_past, $contentType);
+        $request = $this->getMiscHolidayCalendarRequest($date, $month, $year, $timezone, $holiday_type, $region, $include_nearby, $nearby_limit, $exclude_past, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1364,6 +1368,7 @@ class MiscApi
      * @param  string|null $year 按年查询时填写这个参数，例如查某一年。格式：&#x60;YYYY&#x60;。和 &#x60;date&#x60;、&#x60;month&#x60; 三选一。 (optional)
      * @param  string|null $timezone 时区名称，默认 Asia/Shanghai。 (optional, default to 'Asia/Shanghai')
      * @param  string|null $holiday_type 节日筛选类型，默认 all。 (optional, default to 'all')
+     * @param  string|null $region 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region&#x3D;HK。 (optional, default to 'CN')
      * @param  bool|null $include_nearby 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。 (optional, default to false)
      * @param  int|null $nearby_limit 返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby&#x3D;true 生效。 (optional, default to 7)
      * @param  bool|null $exclude_past 传 true 时，会过滤今天之前已经过去的节日。默认 false。 (optional, default to false)
@@ -1372,7 +1377,7 @@ class MiscApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getMiscHolidayCalendarRequest($date = null, $month = null, $year = null, $timezone = 'Asia/Shanghai', $holiday_type = 'all', $include_nearby = false, $nearby_limit = 7, $exclude_past = false, string $contentType = self::contentTypes['getMiscHolidayCalendar'][0])
+    public function getMiscHolidayCalendarRequest($date = null, $month = null, $year = null, $timezone = 'Asia/Shanghai', $holiday_type = 'all', $region = 'CN', $include_nearby = false, $nearby_limit = 7, $exclude_past = false, string $contentType = self::contentTypes['getMiscHolidayCalendar'][0])
     {
 
         if ($date !== null && !preg_match("/^\\d{4}-\\d{2}-\\d{2}$/", $date)) {
@@ -1387,6 +1392,7 @@ class MiscApi
             throw new \InvalidArgumentException("invalid value for \"year\" when calling MiscApi.getMiscHolidayCalendar, must conform to the pattern /^\\d{4}$/.");
         }
         
+
 
 
 
@@ -1443,6 +1449,15 @@ class MiscApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $holiday_type,
             'holiday_type', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $region,
+            'region', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -4269,15 +4284,16 @@ class MiscApi
      * @param  string $tracking_number 快递单号，通常是一串10-20位的数字或字母数字组合。 (required)
      * @param  string|null $carrier_code 快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。 (optional)
      * @param  string|null $phone 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。 (optional)
+     * @param  bool|null $refresh 是否重新获取最新物流信息。 (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMiscTrackingQuery'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetMiscTrackingQuery200Response|\OpenAPI\Client\Model\GetMiscTrackingQuery400Response|\OpenAPI\Client\Model\GetMiscTrackingQuery404Response
      */
-    public function getMiscTrackingQuery($tracking_number, $carrier_code = null, $phone = null, string $contentType = self::contentTypes['getMiscTrackingQuery'][0])
+    public function getMiscTrackingQuery($tracking_number, $carrier_code = null, $phone = null, $refresh = false, string $contentType = self::contentTypes['getMiscTrackingQuery'][0])
     {
-        list($response) = $this->getMiscTrackingQueryWithHttpInfo($tracking_number, $carrier_code, $phone, $contentType);
+        list($response) = $this->getMiscTrackingQueryWithHttpInfo($tracking_number, $carrier_code, $phone, $refresh, $contentType);
         return $response;
     }
 
@@ -4289,15 +4305,16 @@ class MiscApi
      * @param  string $tracking_number 快递单号，通常是一串10-20位的数字或字母数字组合。 (required)
      * @param  string|null $carrier_code 快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。 (optional)
      * @param  string|null $phone 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。 (optional)
+     * @param  bool|null $refresh 是否重新获取最新物流信息。 (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMiscTrackingQuery'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetMiscTrackingQuery200Response|\OpenAPI\Client\Model\GetMiscTrackingQuery400Response|\OpenAPI\Client\Model\GetMiscTrackingQuery404Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getMiscTrackingQueryWithHttpInfo($tracking_number, $carrier_code = null, $phone = null, string $contentType = self::contentTypes['getMiscTrackingQuery'][0])
+    public function getMiscTrackingQueryWithHttpInfo($tracking_number, $carrier_code = null, $phone = null, $refresh = false, string $contentType = self::contentTypes['getMiscTrackingQuery'][0])
     {
-        $request = $this->getMiscTrackingQueryRequest($tracking_number, $carrier_code, $phone, $contentType);
+        $request = $this->getMiscTrackingQueryRequest($tracking_number, $carrier_code, $phone, $refresh, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4404,14 +4421,15 @@ class MiscApi
      * @param  string $tracking_number 快递单号，通常是一串10-20位的数字或字母数字组合。 (required)
      * @param  string|null $carrier_code 快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。 (optional)
      * @param  string|null $phone 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。 (optional)
+     * @param  bool|null $refresh 是否重新获取最新物流信息。 (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMiscTrackingQuery'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getMiscTrackingQueryAsync($tracking_number, $carrier_code = null, $phone = null, string $contentType = self::contentTypes['getMiscTrackingQuery'][0])
+    public function getMiscTrackingQueryAsync($tracking_number, $carrier_code = null, $phone = null, $refresh = false, string $contentType = self::contentTypes['getMiscTrackingQuery'][0])
     {
-        return $this->getMiscTrackingQueryAsyncWithHttpInfo($tracking_number, $carrier_code, $phone, $contentType)
+        return $this->getMiscTrackingQueryAsyncWithHttpInfo($tracking_number, $carrier_code, $phone, $refresh, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4427,15 +4445,16 @@ class MiscApi
      * @param  string $tracking_number 快递单号，通常是一串10-20位的数字或字母数字组合。 (required)
      * @param  string|null $carrier_code 快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。 (optional)
      * @param  string|null $phone 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。 (optional)
+     * @param  bool|null $refresh 是否重新获取最新物流信息。 (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMiscTrackingQuery'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getMiscTrackingQueryAsyncWithHttpInfo($tracking_number, $carrier_code = null, $phone = null, string $contentType = self::contentTypes['getMiscTrackingQuery'][0])
+    public function getMiscTrackingQueryAsyncWithHttpInfo($tracking_number, $carrier_code = null, $phone = null, $refresh = false, string $contentType = self::contentTypes['getMiscTrackingQuery'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetMiscTrackingQuery200Response';
-        $request = $this->getMiscTrackingQueryRequest($tracking_number, $carrier_code, $phone, $contentType);
+        $request = $this->getMiscTrackingQueryRequest($tracking_number, $carrier_code, $phone, $refresh, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4479,12 +4498,13 @@ class MiscApi
      * @param  string $tracking_number 快递单号，通常是一串10-20位的数字或字母数字组合。 (required)
      * @param  string|null $carrier_code 快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。 (optional)
      * @param  string|null $phone 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。 (optional)
+     * @param  bool|null $refresh 是否重新获取最新物流信息。 (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMiscTrackingQuery'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getMiscTrackingQueryRequest($tracking_number, $carrier_code = null, $phone = null, string $contentType = self::contentTypes['getMiscTrackingQuery'][0])
+    public function getMiscTrackingQueryRequest($tracking_number, $carrier_code = null, $phone = null, $refresh = false, string $contentType = self::contentTypes['getMiscTrackingQuery'][0])
     {
 
         // verify the required parameter 'tracking_number' is set
@@ -4499,6 +4519,7 @@ class MiscApi
             throw new \InvalidArgumentException("invalid value for \"phone\" when calling MiscApi.getMiscTrackingQuery, must conform to the pattern /^\\d{4}$/.");
         }
         
+
 
         $resourcePath = '/misc/tracking/query';
         $formParams = [];
@@ -4530,6 +4551,15 @@ class MiscApi
             $phone,
             'phone', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $refresh,
+            'refresh', // param base name
+            'boolean', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -4601,7 +4631,7 @@ class MiscApi
      * @param  bool|null $extended 返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。 (optional)
      * @param  bool|null $forecast 返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。 (optional)
      * @param  bool|null $hourly 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。 (optional)
-     * @param  bool|null $minutely 返回分钟级降水预报（仅国内城市），精确到2分钟。 (optional)
+     * @param  bool|null $minutely 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。 (optional)
      * @param  bool|null $indices 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。 (optional)
      * @param  string|null $lang 返回语言。&#x60;zh&#x60; 返回中文（默认），&#x60;en&#x60; 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（&#x60;indices&#x60;）目前仅支持中文。 (optional, default to 'zh')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMiscWeather'] to see the possible values for this operation
@@ -4626,7 +4656,7 @@ class MiscApi
      * @param  bool|null $extended 返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。 (optional)
      * @param  bool|null $forecast 返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。 (optional)
      * @param  bool|null $hourly 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。 (optional)
-     * @param  bool|null $minutely 返回分钟级降水预报（仅国内城市），精确到2分钟。 (optional)
+     * @param  bool|null $minutely 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。 (optional)
      * @param  bool|null $indices 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。 (optional)
      * @param  string|null $lang 返回语言。&#x60;zh&#x60; 返回中文（默认），&#x60;en&#x60; 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（&#x60;indices&#x60;）目前仅支持中文。 (optional, default to 'zh')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMiscWeather'] to see the possible values for this operation
@@ -4774,7 +4804,7 @@ class MiscApi
      * @param  bool|null $extended 返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。 (optional)
      * @param  bool|null $forecast 返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。 (optional)
      * @param  bool|null $hourly 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。 (optional)
-     * @param  bool|null $minutely 返回分钟级降水预报（仅国内城市），精确到2分钟。 (optional)
+     * @param  bool|null $minutely 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。 (optional)
      * @param  bool|null $indices 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。 (optional)
      * @param  string|null $lang 返回语言。&#x60;zh&#x60; 返回中文（默认），&#x60;en&#x60; 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（&#x60;indices&#x60;）目前仅支持中文。 (optional, default to 'zh')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMiscWeather'] to see the possible values for this operation
@@ -4802,7 +4832,7 @@ class MiscApi
      * @param  bool|null $extended 返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。 (optional)
      * @param  bool|null $forecast 返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。 (optional)
      * @param  bool|null $hourly 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。 (optional)
-     * @param  bool|null $minutely 返回分钟级降水预报（仅国内城市），精确到2分钟。 (optional)
+     * @param  bool|null $minutely 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。 (optional)
      * @param  bool|null $indices 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。 (optional)
      * @param  string|null $lang 返回语言。&#x60;zh&#x60; 返回中文（默认），&#x60;en&#x60; 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（&#x60;indices&#x60;）目前仅支持中文。 (optional, default to 'zh')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMiscWeather'] to see the possible values for this operation
@@ -4859,7 +4889,7 @@ class MiscApi
      * @param  bool|null $extended 返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。 (optional)
      * @param  bool|null $forecast 返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。 (optional)
      * @param  bool|null $hourly 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。 (optional)
-     * @param  bool|null $minutely 返回分钟级降水预报（仅国内城市），精确到2分钟。 (optional)
+     * @param  bool|null $minutely 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。 (optional)
      * @param  bool|null $indices 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。 (optional)
      * @param  string|null $lang 返回语言。&#x60;zh&#x60; 返回中文（默认），&#x60;en&#x60; 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（&#x60;indices&#x60;）目前仅支持中文。 (optional, default to 'zh')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMiscWeather'] to see the possible values for this operation
@@ -5655,7 +5685,7 @@ class MiscApi
      *
      * 计算两个日期之间的时间差值
      *
-     * @param  \OpenAPI\Client\Model\PostMiscDateDiffRequest $post_misc_date_diff_request  (required)
+     * @param  \OpenAPI\Client\Model\PostMiscDateDiffRequest $post_misc_date_diff_request post_misc_date_diff_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postMiscDateDiff'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -5673,7 +5703,7 @@ class MiscApi
      *
      * 计算两个日期之间的时间差值
      *
-     * @param  \OpenAPI\Client\Model\PostMiscDateDiffRequest $post_misc_date_diff_request  (required)
+     * @param  \OpenAPI\Client\Model\PostMiscDateDiffRequest $post_misc_date_diff_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postMiscDateDiff'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -5772,7 +5802,7 @@ class MiscApi
      *
      * 计算两个日期之间的时间差值
      *
-     * @param  \OpenAPI\Client\Model\PostMiscDateDiffRequest $post_misc_date_diff_request  (required)
+     * @param  \OpenAPI\Client\Model\PostMiscDateDiffRequest $post_misc_date_diff_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postMiscDateDiff'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -5793,7 +5823,7 @@ class MiscApi
      *
      * 计算两个日期之间的时间差值
      *
-     * @param  \OpenAPI\Client\Model\PostMiscDateDiffRequest $post_misc_date_diff_request  (required)
+     * @param  \OpenAPI\Client\Model\PostMiscDateDiffRequest $post_misc_date_diff_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postMiscDateDiff'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -5843,7 +5873,7 @@ class MiscApi
     /**
      * Create request for operation 'postMiscDateDiff'
      *
-     * @param  \OpenAPI\Client\Model\PostMiscDateDiffRequest $post_misc_date_diff_request  (required)
+     * @param  \OpenAPI\Client\Model\PostMiscDateDiffRequest $post_misc_date_diff_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postMiscDateDiff'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

@@ -57,6 +57,7 @@ class GetMiscPhoneinfo200Response implements ModelInterface, ArrayAccess, \JsonS
       * @var string[]
       */
     protected static $openAPITypes = [
+        'area_code' => 'string',
         'city' => 'string',
         'province' => 'string',
         'sp' => 'string'
@@ -70,6 +71,7 @@ class GetMiscPhoneinfo200Response implements ModelInterface, ArrayAccess, \JsonS
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'area_code' => null,
         'city' => null,
         'province' => null,
         'sp' => null
@@ -81,6 +83,7 @@ class GetMiscPhoneinfo200Response implements ModelInterface, ArrayAccess, \JsonS
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'area_code' => false,
         'city' => false,
         'province' => false,
         'sp' => false
@@ -172,6 +175,7 @@ class GetMiscPhoneinfo200Response implements ModelInterface, ArrayAccess, \JsonS
      * @var string[]
      */
     protected static $attributeMap = [
+        'area_code' => 'area_code',
         'city' => 'city',
         'province' => 'province',
         'sp' => 'sp'
@@ -183,6 +187,7 @@ class GetMiscPhoneinfo200Response implements ModelInterface, ArrayAccess, \JsonS
      * @var string[]
      */
     protected static $setters = [
+        'area_code' => 'setAreaCode',
         'city' => 'setCity',
         'province' => 'setProvince',
         'sp' => 'setSp'
@@ -194,6 +199,7 @@ class GetMiscPhoneinfo200Response implements ModelInterface, ArrayAccess, \JsonS
      * @var string[]
      */
     protected static $getters = [
+        'area_code' => 'getAreaCode',
         'city' => 'getCity',
         'province' => 'getProvince',
         'sp' => 'getSp'
@@ -256,6 +262,7 @@ class GetMiscPhoneinfo200Response implements ModelInterface, ArrayAccess, \JsonS
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('area_code', $data ?? [], null);
         $this->setIfExists('city', $data ?? [], null);
         $this->setIfExists('province', $data ?? [], null);
         $this->setIfExists('sp', $data ?? [], null);
@@ -302,6 +309,33 @@ class GetMiscPhoneinfo200Response implements ModelInterface, ArrayAccess, \JsonS
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets area_code
+     *
+     * @return string|null
+     */
+    public function getAreaCode()
+    {
+        return $this->container['area_code'];
+    }
+
+    /**
+     * Sets area_code
+     *
+     * @param string|null $area_code 归属城市的固定电话区号，带前导 0 的字符串（如 `010`、`0755`）。直辖市统一返回北京 `010`、上海 `021`、天津 `022`、重庆 `023`；港澳台、特殊号段或无法识别城市时返回空字符串。
+     *
+     * @return self
+     */
+    public function setAreaCode($area_code)
+    {
+        if (is_null($area_code)) {
+            throw new \InvalidArgumentException('non-nullable area_code cannot be null');
+        }
+        $this->container['area_code'] = $area_code;
+
+        return $this;
+    }
 
     /**
      * Gets city

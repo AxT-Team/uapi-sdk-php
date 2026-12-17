@@ -449,7 +449,7 @@ class TextApi
      *
      * AES 解密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesDecryptRequest $post_text_aes_decrypt_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesDecryptRequest $post_text_aes_decrypt_request post_text_aes_decrypt_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesDecrypt'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -467,7 +467,7 @@ class TextApi
      *
      * AES 解密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesDecryptRequest $post_text_aes_decrypt_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesDecryptRequest $post_text_aes_decrypt_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesDecrypt'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -580,7 +580,7 @@ class TextApi
      *
      * AES 解密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesDecryptRequest $post_text_aes_decrypt_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesDecryptRequest $post_text_aes_decrypt_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesDecrypt'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -601,7 +601,7 @@ class TextApi
      *
      * AES 解密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesDecryptRequest $post_text_aes_decrypt_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesDecryptRequest $post_text_aes_decrypt_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesDecrypt'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -651,7 +651,7 @@ class TextApi
     /**
      * Create request for operation 'postTextAesDecrypt'
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesDecryptRequest $post_text_aes_decrypt_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesDecryptRequest $post_text_aes_decrypt_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesDecrypt'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -744,7 +744,7 @@ class TextApi
      *
      * AES高级解密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesDecryptAdvancedRequest $post_text_aes_decrypt_advanced_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesDecryptAdvancedRequest $post_text_aes_decrypt_advanced_request post_text_aes_decrypt_advanced_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesDecryptAdvanced'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -762,7 +762,7 @@ class TextApi
      *
      * AES高级解密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesDecryptAdvancedRequest $post_text_aes_decrypt_advanced_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesDecryptAdvancedRequest $post_text_aes_decrypt_advanced_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesDecryptAdvanced'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -861,7 +861,7 @@ class TextApi
      *
      * AES高级解密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesDecryptAdvancedRequest $post_text_aes_decrypt_advanced_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesDecryptAdvancedRequest $post_text_aes_decrypt_advanced_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesDecryptAdvanced'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -882,7 +882,7 @@ class TextApi
      *
      * AES高级解密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesDecryptAdvancedRequest $post_text_aes_decrypt_advanced_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesDecryptAdvancedRequest $post_text_aes_decrypt_advanced_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesDecryptAdvanced'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -932,7 +932,7 @@ class TextApi
     /**
      * Create request for operation 'postTextAesDecryptAdvanced'
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesDecryptAdvancedRequest $post_text_aes_decrypt_advanced_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesDecryptAdvancedRequest $post_text_aes_decrypt_advanced_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesDecryptAdvanced'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1025,7 +1025,7 @@ class TextApi
      *
      * AES 加密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesEncryptRequest $post_text_aes_encrypt_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesEncryptRequest $post_text_aes_encrypt_request post_text_aes_encrypt_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesEncrypt'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1043,7 +1043,7 @@ class TextApi
      *
      * AES 加密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesEncryptRequest $post_text_aes_encrypt_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesEncryptRequest $post_text_aes_encrypt_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesEncrypt'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1156,7 +1156,7 @@ class TextApi
      *
      * AES 加密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesEncryptRequest $post_text_aes_encrypt_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesEncryptRequest $post_text_aes_encrypt_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesEncrypt'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1177,7 +1177,7 @@ class TextApi
      *
      * AES 加密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesEncryptRequest $post_text_aes_encrypt_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesEncryptRequest $post_text_aes_encrypt_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesEncrypt'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1227,7 +1227,7 @@ class TextApi
     /**
      * Create request for operation 'postTextAesEncrypt'
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesEncryptRequest $post_text_aes_encrypt_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesEncryptRequest $post_text_aes_encrypt_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesEncrypt'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1320,7 +1320,7 @@ class TextApi
      *
      * AES高级加密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesEncryptAdvancedRequest $post_text_aes_encrypt_advanced_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesEncryptAdvancedRequest $post_text_aes_encrypt_advanced_request post_text_aes_encrypt_advanced_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesEncryptAdvanced'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1338,7 +1338,7 @@ class TextApi
      *
      * AES高级加密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesEncryptAdvancedRequest $post_text_aes_encrypt_advanced_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesEncryptAdvancedRequest $post_text_aes_encrypt_advanced_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesEncryptAdvanced'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1437,7 +1437,7 @@ class TextApi
      *
      * AES高级加密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesEncryptAdvancedRequest $post_text_aes_encrypt_advanced_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesEncryptAdvancedRequest $post_text_aes_encrypt_advanced_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesEncryptAdvanced'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1458,7 +1458,7 @@ class TextApi
      *
      * AES高级加密
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesEncryptAdvancedRequest $post_text_aes_encrypt_advanced_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesEncryptAdvancedRequest $post_text_aes_encrypt_advanced_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesEncryptAdvanced'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1508,7 +1508,7 @@ class TextApi
     /**
      * Create request for operation 'postTextAesEncryptAdvanced'
      *
-     * @param  \OpenAPI\Client\Model\PostTextAesEncryptAdvancedRequest $post_text_aes_encrypt_advanced_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAesEncryptAdvancedRequest $post_text_aes_encrypt_advanced_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAesEncryptAdvanced'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1601,7 +1601,7 @@ class TextApi
      *
      * 文本分析
      *
-     * @param  \OpenAPI\Client\Model\PostTextAnalyzeRequest $post_text_analyze_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAnalyzeRequest $post_text_analyze_request post_text_analyze_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAnalyze'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1619,7 +1619,7 @@ class TextApi
      *
      * 文本分析
      *
-     * @param  \OpenAPI\Client\Model\PostTextAnalyzeRequest $post_text_analyze_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAnalyzeRequest $post_text_analyze_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAnalyze'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1718,7 +1718,7 @@ class TextApi
      *
      * 文本分析
      *
-     * @param  \OpenAPI\Client\Model\PostTextAnalyzeRequest $post_text_analyze_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAnalyzeRequest $post_text_analyze_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAnalyze'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1739,7 +1739,7 @@ class TextApi
      *
      * 文本分析
      *
-     * @param  \OpenAPI\Client\Model\PostTextAnalyzeRequest $post_text_analyze_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAnalyzeRequest $post_text_analyze_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAnalyze'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1789,7 +1789,7 @@ class TextApi
     /**
      * Create request for operation 'postTextAnalyze'
      *
-     * @param  \OpenAPI\Client\Model\PostTextAnalyzeRequest $post_text_analyze_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextAnalyzeRequest $post_text_analyze_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextAnalyze'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1882,7 +1882,7 @@ class TextApi
      *
      * Base64 解码
      *
-     * @param  \OpenAPI\Client\Model\PostTextBase64DecodeRequest $post_text_base64_decode_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextBase64DecodeRequest $post_text_base64_decode_request post_text_base64_decode_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextBase64Decode'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1900,7 +1900,7 @@ class TextApi
      *
      * Base64 解码
      *
-     * @param  \OpenAPI\Client\Model\PostTextBase64DecodeRequest $post_text_base64_decode_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextBase64DecodeRequest $post_text_base64_decode_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextBase64Decode'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1999,7 +1999,7 @@ class TextApi
      *
      * Base64 解码
      *
-     * @param  \OpenAPI\Client\Model\PostTextBase64DecodeRequest $post_text_base64_decode_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextBase64DecodeRequest $post_text_base64_decode_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextBase64Decode'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2020,7 +2020,7 @@ class TextApi
      *
      * Base64 解码
      *
-     * @param  \OpenAPI\Client\Model\PostTextBase64DecodeRequest $post_text_base64_decode_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextBase64DecodeRequest $post_text_base64_decode_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextBase64Decode'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2070,7 +2070,7 @@ class TextApi
     /**
      * Create request for operation 'postTextBase64Decode'
      *
-     * @param  \OpenAPI\Client\Model\PostTextBase64DecodeRequest $post_text_base64_decode_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextBase64DecodeRequest $post_text_base64_decode_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextBase64Decode'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2163,7 +2163,7 @@ class TextApi
      *
      * Base64 编码
      *
-     * @param  \OpenAPI\Client\Model\PostTextBase64EncodeRequest $post_text_base64_encode_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextBase64EncodeRequest $post_text_base64_encode_request post_text_base64_encode_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextBase64Encode'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -2181,7 +2181,7 @@ class TextApi
      *
      * Base64 编码
      *
-     * @param  \OpenAPI\Client\Model\PostTextBase64EncodeRequest $post_text_base64_encode_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextBase64EncodeRequest $post_text_base64_encode_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextBase64Encode'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -2280,7 +2280,7 @@ class TextApi
      *
      * Base64 编码
      *
-     * @param  \OpenAPI\Client\Model\PostTextBase64EncodeRequest $post_text_base64_encode_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextBase64EncodeRequest $post_text_base64_encode_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextBase64Encode'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2301,7 +2301,7 @@ class TextApi
      *
      * Base64 编码
      *
-     * @param  \OpenAPI\Client\Model\PostTextBase64EncodeRequest $post_text_base64_encode_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextBase64EncodeRequest $post_text_base64_encode_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextBase64Encode'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2351,7 +2351,7 @@ class TextApi
     /**
      * Create request for operation 'postTextBase64Encode'
      *
-     * @param  \OpenAPI\Client\Model\PostTextBase64EncodeRequest $post_text_base64_encode_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextBase64EncodeRequest $post_text_base64_encode_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextBase64Encode'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2444,7 +2444,7 @@ class TextApi
      *
      * 格式转换
      *
-     * @param  \OpenAPI\Client\Model\PostTextConvertRequest $post_text_convert_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextConvertRequest $post_text_convert_request post_text_convert_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextConvert'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -2462,7 +2462,7 @@ class TextApi
      *
      * 格式转换
      *
-     * @param  \OpenAPI\Client\Model\PostTextConvertRequest $post_text_convert_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextConvertRequest $post_text_convert_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextConvert'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -2561,7 +2561,7 @@ class TextApi
      *
      * 格式转换
      *
-     * @param  \OpenAPI\Client\Model\PostTextConvertRequest $post_text_convert_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextConvertRequest $post_text_convert_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextConvert'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2582,7 +2582,7 @@ class TextApi
      *
      * 格式转换
      *
-     * @param  \OpenAPI\Client\Model\PostTextConvertRequest $post_text_convert_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextConvertRequest $post_text_convert_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextConvert'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2632,7 +2632,7 @@ class TextApi
     /**
      * Create request for operation 'postTextConvert'
      *
-     * @param  \OpenAPI\Client\Model\PostTextConvertRequest $post_text_convert_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextConvertRequest $post_text_convert_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextConvert'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -3680,7 +3680,7 @@ class TextApi
      *
      * MD5 校验
      *
-     * @param  \OpenAPI\Client\Model\PostTextMd5VerifyRequest $post_text_md5_verify_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextMd5VerifyRequest $post_text_md5_verify_request post_text_md5_verify_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextMd5Verify'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -3698,7 +3698,7 @@ class TextApi
      *
      * MD5 校验
      *
-     * @param  \OpenAPI\Client\Model\PostTextMd5VerifyRequest $post_text_md5_verify_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextMd5VerifyRequest $post_text_md5_verify_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextMd5Verify'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -3797,7 +3797,7 @@ class TextApi
      *
      * MD5 校验
      *
-     * @param  \OpenAPI\Client\Model\PostTextMd5VerifyRequest $post_text_md5_verify_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextMd5VerifyRequest $post_text_md5_verify_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextMd5Verify'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -3818,7 +3818,7 @@ class TextApi
      *
      * MD5 校验
      *
-     * @param  \OpenAPI\Client\Model\PostTextMd5VerifyRequest $post_text_md5_verify_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextMd5VerifyRequest $post_text_md5_verify_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextMd5Verify'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -3868,7 +3868,7 @@ class TextApi
     /**
      * Create request for operation 'postTextMd5Verify'
      *
-     * @param  \OpenAPI\Client\Model\PostTextMd5VerifyRequest $post_text_md5_verify_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTextMd5VerifyRequest $post_text_md5_verify_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTextMd5Verify'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

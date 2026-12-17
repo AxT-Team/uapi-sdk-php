@@ -80,8 +80,8 @@ class GetSocialBilibiliLiveroom200ResponseNewPendants implements ModelInterface,
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'badge' => true,
-        'frame' => true
+        'badge' => false,
+        'frame' => false
     ];
 
     /**
@@ -317,14 +317,7 @@ class GetSocialBilibiliLiveroom200ResponseNewPendants implements ModelInterface,
     public function setBadge($badge)
     {
         if (is_null($badge)) {
-            array_push($this->openAPINullablesSetToNull, 'badge');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('badge', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable badge cannot be null');
         }
         $this->container['badge'] = $badge;
 
@@ -351,14 +344,7 @@ class GetSocialBilibiliLiveroom200ResponseNewPendants implements ModelInterface,
     public function setFrame($frame)
     {
         if (is_null($frame)) {
-            array_push($this->openAPINullablesSetToNull, 'frame');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('frame', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable frame cannot be null');
         }
         $this->container['frame'] = $frame;
 

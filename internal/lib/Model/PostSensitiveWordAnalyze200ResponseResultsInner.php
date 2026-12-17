@@ -251,6 +251,7 @@ class PostSensitiveWordAnalyze200ResponseResultsInner implements ModelInterface,
     public const CATEGORY_PORN = 'porn';
     public const CATEGORY_FRAUD = 'fraud';
     public const CATEGORY_INSULT = 'insult';
+    public const CATEGORY_POLITICAL = 'political';
     public const LABEL_SENSITIVE = 'sensitive';
     public const LABEL_NORMAL = 'normal';
 
@@ -267,6 +268,7 @@ class PostSensitiveWordAnalyze200ResponseResultsInner implements ModelInterface,
             self::CATEGORY_PORN,
             self::CATEGORY_FRAUD,
             self::CATEGORY_INSULT,
+            self::CATEGORY_POLITICAL,
         ];
     }
 
@@ -340,12 +342,12 @@ class PostSensitiveWordAnalyze200ResponseResultsInner implements ModelInterface,
             );
         }
 
-        if (!is_null($this->container['confidence']) && ($this->container['confidence'] > 1.0)) {
-            $invalidProperties[] = "invalid value for 'confidence', must be smaller than or equal to 1.0.";
+        if (!is_null($this->container['confidence']) && ($this->container['confidence'] > 1)) {
+            $invalidProperties[] = "invalid value for 'confidence', must be smaller than or equal to 1.";
         }
 
-        if (!is_null($this->container['confidence']) && ($this->container['confidence'] < 0.0)) {
-            $invalidProperties[] = "invalid value for 'confidence', must be bigger than or equal to 0.0.";
+        if (!is_null($this->container['confidence']) && ($this->container['confidence'] < 0)) {
+            $invalidProperties[] = "invalid value for 'confidence', must be bigger than or equal to 0.";
         }
 
         $allowedValues = $this->getLabelAllowableValues();
@@ -432,11 +434,11 @@ class PostSensitiveWordAnalyze200ResponseResultsInner implements ModelInterface,
             throw new \InvalidArgumentException('non-nullable confidence cannot be null');
         }
 
-        if (($confidence > 1.0)) {
-            throw new \InvalidArgumentException('invalid value for $confidence when calling PostSensitiveWordAnalyze200ResponseResultsInner., must be smaller than or equal to 1.0.');
+        if (($confidence > 1)) {
+            throw new \InvalidArgumentException('invalid value for $confidence when calling PostSensitiveWordAnalyze200ResponseResultsInner., must be smaller than or equal to 1.');
         }
-        if (($confidence < 0.0)) {
-            throw new \InvalidArgumentException('invalid value for $confidence when calling PostSensitiveWordAnalyze200ResponseResultsInner., must be bigger than or equal to 0.0.');
+        if (($confidence < 0)) {
+            throw new \InvalidArgumentException('invalid value for $confidence when calling PostSensitiveWordAnalyze200ResponseResultsInner., must be bigger than or equal to 0.');
         }
 
         $this->container['confidence'] = $confidence;

@@ -425,7 +425,7 @@ class GetMiscHotboard200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets update_time
      *
-     * @param string|null $update_time 热榜更新时间。时光机模式下对应返回快照的更新时间。
+     * @param string|null $update_time 热榜更新时间，UTC 时间（ISO 8601 格式，以 Z 结尾）。时光机模式下对应返回快照的更新时间。
      *
      * @return self
      */

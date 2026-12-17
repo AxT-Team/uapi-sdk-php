@@ -172,7 +172,7 @@ class GetSocialBilibiliVideoinfo200Response implements ModelInterface, ArrayAcce
         'tid' => false,
         'title' => false,
         'tname' => false,
-        'ugc_season' => true,
+        'ugc_season' => false,
         'videos' => false
     ];
 
@@ -1370,14 +1370,7 @@ class GetSocialBilibiliVideoinfo200Response implements ModelInterface, ArrayAcce
     public function setUgcSeason($ugc_season)
     {
         if (is_null($ugc_season)) {
-            array_push($this->openAPINullablesSetToNull, 'ugc_season');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('ugc_season', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable ugc_season cannot be null');
         }
         $this->container['ugc_season'] = $ugc_season;
 

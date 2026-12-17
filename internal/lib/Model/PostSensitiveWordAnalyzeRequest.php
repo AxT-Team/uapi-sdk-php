@@ -57,6 +57,7 @@ class PostSensitiveWordAnalyzeRequest implements ModelInterface, ArrayAccess, \J
       * @var string[]
       */
     protected static $openAPITypes = [
+        'keyword' => 'string',
         'keywords' => 'string[]'
     ];
 
@@ -68,6 +69,7 @@ class PostSensitiveWordAnalyzeRequest implements ModelInterface, ArrayAccess, \J
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'keyword' => null,
         'keywords' => null
     ];
 
@@ -77,6 +79,7 @@ class PostSensitiveWordAnalyzeRequest implements ModelInterface, ArrayAccess, \J
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'keyword' => false,
         'keywords' => false
     ];
 
@@ -166,6 +169,7 @@ class PostSensitiveWordAnalyzeRequest implements ModelInterface, ArrayAccess, \J
      * @var string[]
      */
     protected static $attributeMap = [
+        'keyword' => 'keyword',
         'keywords' => 'keywords'
     ];
 
@@ -175,6 +179,7 @@ class PostSensitiveWordAnalyzeRequest implements ModelInterface, ArrayAccess, \J
      * @var string[]
      */
     protected static $setters = [
+        'keyword' => 'setKeyword',
         'keywords' => 'setKeywords'
     ];
 
@@ -184,6 +189,7 @@ class PostSensitiveWordAnalyzeRequest implements ModelInterface, ArrayAccess, \J
      * @var string[]
      */
     protected static $getters = [
+        'keyword' => 'getKeyword',
         'keywords' => 'getKeywords'
     ];
 
@@ -244,6 +250,7 @@ class PostSensitiveWordAnalyzeRequest implements ModelInterface, ArrayAccess, \J
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('keyword', $data ?? [], null);
         $this->setIfExists('keywords', $data ?? [], null);
     }
 
@@ -274,9 +281,10 @@ class PostSensitiveWordAnalyzeRequest implements ModelInterface, ArrayAccess, \J
     {
         $invalidProperties = [];
 
-        if ($this->container['keywords'] === null) {
-            $invalidProperties[] = "'keywords' can't be null";
+        if (!is_null($this->container['keyword']) && (mb_strlen($this->container['keyword']) > 1000)) {
+            $invalidProperties[] = "invalid value for 'keyword', the character length must be smaller than or equal to 1000.";
         }
+
         return $invalidProperties;
     }
 
@@ -293,9 +301,40 @@ class PostSensitiveWordAnalyzeRequest implements ModelInterface, ArrayAccess, \J
 
 
     /**
+     * Gets keyword
+     *
+     * @return string|null
+     */
+    public function getKeyword()
+    {
+        return $this->container['keyword'];
+    }
+
+    /**
+     * Sets keyword
+     *
+     * @param string|null $keyword 要分析的单个关键词。最长 1,000 字符。
+     *
+     * @return self
+     */
+    public function setKeyword($keyword)
+    {
+        if (is_null($keyword)) {
+            throw new \InvalidArgumentException('non-nullable keyword cannot be null');
+        }
+        if ((mb_strlen($keyword) > 1000)) {
+            throw new \InvalidArgumentException('invalid length for $keyword when calling PostSensitiveWordAnalyzeRequest., must be smaller than or equal to 1000.');
+        }
+
+        $this->container['keyword'] = $keyword;
+
+        return $this;
+    }
+
+    /**
      * Gets keywords
      *
-     * @return string[]
+     * @return string[]|null
      */
     public function getKeywords()
     {
@@ -305,7 +344,7 @@ class PostSensitiveWordAnalyzeRequest implements ModelInterface, ArrayAccess, \J
     /**
      * Sets keywords
      *
-     * @param string[] $keywords 要分析的关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。
+     * @param string[]|null $keywords 待分析的关键词列表（兼容批量模式，单条最多 1000 字符，整次请求合计最多 20000 字符；若同时传入 keyword 则优先使用 keyword）。
      *
      * @return self
      */

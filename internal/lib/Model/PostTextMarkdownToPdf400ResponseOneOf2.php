@@ -35,6 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * PostTextMarkdownToPdf400ResponseOneOf2 Class Doc Comment
  *
  * @category Class
+ * @description 包含原始 HTML
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

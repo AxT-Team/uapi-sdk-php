@@ -35,6 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * GetGithubUser400ResponseOneOf Class Doc Comment
  *
  * @category Class
+ * @description 参数组合冲突
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

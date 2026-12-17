@@ -35,6 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * PostTextMarkdownToHtml400ResponseOneOf Class Doc Comment
  *
  * @category Class
+ * @description 请求体格式错误
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

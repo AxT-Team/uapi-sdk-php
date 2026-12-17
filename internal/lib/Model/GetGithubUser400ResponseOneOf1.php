@@ -35,6 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * GetGithubUser400ResponseOneOf1 Class Doc Comment
  *
  * @category Class
+ * @description 非法的作用域
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

@@ -58,7 +58,7 @@ class GetSayingRandom200Response implements ModelInterface, ArrayAccess, \JsonSe
       */
     protected static $openAPITypes = [
         'author' => 'string',
-        'authorinfo' => '\OpenAPI\Client\Model\RandomAuthorinfo',
+        'authorinfo' => '\OpenAPI\Client\Model\GetSayingRandom200ResponseOneOfAuthorinfo',
         'category' => 'string',
         'content' => 'string',
         'content_length' => 'int',
@@ -69,9 +69,9 @@ class GetSayingRandom200Response implements ModelInterface, ArrayAccess, \JsonSe
         'uuid' => 'string',
         'current_time' => 'string',
         'date' => 'string',
-        'item' => '\OpenAPI\Client\Model\DailyRecommendMomentItem',
+        'item' => '\OpenAPI\Client\Model\GetSayingRandom200ResponseOneOf1Item',
         'mode' => 'string',
-        'scene' => '\OpenAPI\Client\Model\DailyRecommendMomentScene',
+        'scene' => '\OpenAPI\Client\Model\GetSayingRandom200ResponseOneOf1Scene',
         'seed' => 'string',
         'time_segment' => 'string'
     ];
@@ -431,7 +431,7 @@ class GetSayingRandom200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets authorinfo
      *
-     * @return \OpenAPI\Client\Model\RandomAuthorinfo|null
+     * @return \OpenAPI\Client\Model\GetSayingRandom200ResponseOneOfAuthorinfo|null
      */
     public function getAuthorinfo()
     {
@@ -441,7 +441,7 @@ class GetSayingRandom200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets authorinfo
      *
-     * @param \OpenAPI\Client\Model\RandomAuthorinfo|null $authorinfo authorinfo
+     * @param \OpenAPI\Client\Model\GetSayingRandom200ResponseOneOfAuthorinfo|null $authorinfo authorinfo
      *
      * @return self
      */
@@ -728,7 +728,7 @@ class GetSayingRandom200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets item
      *
-     * @return \OpenAPI\Client\Model\DailyRecommendMomentItem|null
+     * @return \OpenAPI\Client\Model\GetSayingRandom200ResponseOneOf1Item|null
      */
     public function getItem()
     {
@@ -738,7 +738,7 @@ class GetSayingRandom200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets item
      *
-     * @param \OpenAPI\Client\Model\DailyRecommendMomentItem|null $item item
+     * @param \OpenAPI\Client\Model\GetSayingRandom200ResponseOneOf1Item|null $item item
      *
      * @return self
      */
@@ -782,7 +782,7 @@ class GetSayingRandom200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets scene
      *
-     * @return \OpenAPI\Client\Model\DailyRecommendMomentScene|null
+     * @return \OpenAPI\Client\Model\GetSayingRandom200ResponseOneOf1Scene|null
      */
     public function getScene()
     {
@@ -792,7 +792,7 @@ class GetSayingRandom200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets scene
      *
-     * @param \OpenAPI\Client\Model\DailyRecommendMomentScene|null $scene scene
+     * @param \OpenAPI\Client\Model\GetSayingRandom200ResponseOneOf1Scene|null $scene scene
      *
      * @return self
      */

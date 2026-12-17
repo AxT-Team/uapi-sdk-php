@@ -329,10 +329,13 @@ class Client {
         $query['_t'] = (string) round(microtime(true) * 1000);
         return $query;
     }
+    function aiAndModels() { return new AiAndModelsApi($this); }
+    function billing() { return new BillingApi($this); }
     function clipzyZaiXianJianTieBan() { return new ClipzyZaiXianJianTieBanApi($this); }
     function convert() { return new ConvertApi($this); }
     function daily() { return new DailyApi($this); }
     function dictionary() { return new DictionaryApi($this); }
+    function food() { return new FoodApi($this); }
     function game() { return new GameApi($this); }
     function image() { return new ImageApi($this); }
     function misc() { return new MiscApi($this); }
@@ -344,9 +347,41 @@ class Client {
     function text() { return new TextApi($this); }
     function translate() { return new TranslateApi($this); }
     function webparse() { return new WebparseApi($this); }
+    function daiMaZhiXing() { return new DaiMaZhiXingApi($this); }
     function minGanCiShiBie() { return new MinGanCiShiBieApi($this); }
     function zhiNengSouSuo() { return new ZhiNengSouSuoApi($this); }
     function shuiYinYuAigcBiaoShi() { return new ShuiYinYuAigcBiaoShiApi($this); }
+}
+class AiAndModelsApi {
+    private Client $c; function __construct(Client $c){ $this->c=$c; }
+    function getAiModels(array $args = []) {
+        $path='/api/v1/ai/models';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('q', $args)) $query['q'] = $args['q'];
+        if (array_key_exists('provider', $args)) $query['provider'] = $args['provider'];
+        if (array_key_exists('type', $args)) $query['type'] = $args['type'];
+        if (array_key_exists('modality', $args)) $query['modality'] = $args['modality'];
+        if (array_key_exists('capability', $args)) $query['capability'] = $args['capability'];
+        if (array_key_exists('sort', $args)) $query['sort'] = $args['sort'];
+        if (array_key_exists('order', $args)) $query['order'] = $args['order'];
+        if (array_key_exists('page', $args)) $query['page'] = $args['page'];
+        if (array_key_exists('limit', $args)) $query['limit'] = $args['limit'];
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
+}
+class BillingApi {
+    private Client $c; function __construct(Client $c){ $this->c=$c; }
+    function getBillingBalance(array $args = []) {
+        $path='/api/v1/billing/balance';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
 }
 class ClipzyZaiXianJianTieBanApi {
     private Client $c; function __construct(Client $c){ $this->c=$c; }
@@ -447,6 +482,58 @@ class DictionaryApi {
         $disableCache = $this->c->readDisableCacheFlag($args);
         if (array_key_exists('word', $args)) $query['word'] = $args['word'];
         if (array_key_exists('lang', $args)) $query['lang'] = $args['lang'];
+        if (array_key_exists('engine', $args)) $query['engine'] = $args['engine'];
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
+    function getDictionarySuggest(array $args = []) {
+        $path='/api/v1/dictionary/suggest';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('q', $args)) $query['q'] = $args['q'];
+        if (array_key_exists('limit', $args)) $query['limit'] = $args['limit'];
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
+}
+class FoodApi {
+    private Client $c; function __construct(Client $c){ $this->c=$c; }
+    function getFoodIngredient(array $args = []) {
+        $path='/api/v1/food/ingredient';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('keyword', $args)) $query['keyword'] = $args['keyword'];
+        if (array_key_exists('page', $args)) $query['page'] = $args['page'];
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
+    function getFoodIngredientDetail(array $args = []) {
+        $path='/api/v1/food/ingredient/detail';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('name', $args)) $query['name'] = $args['name'];
+        if (array_key_exists('code', $args)) $query['code'] = $args['code'];
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
+    function getFoodRecipe(array $args = []) {
+        $path='/api/v1/food/recipe';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('keyword', $args)) $query['keyword'] = $args['keyword'];
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
+    function getFoodRecipeDetail(array $args = []) {
+        $path='/api/v1/food/recipe/detail';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('id', $args)) $query['id'] = $args['id'];
         if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
         return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
     }
@@ -458,6 +545,15 @@ class GameApi {
         $query = [];
         $body = [];
         $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
+    function getGameMinecraftBedrockstatus(array $args = []) {
+        $path='/api/v1/game/minecraft/bedrockstatus';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('server', $args)) $query['server'] = $args['server'];
         if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
         return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
     }
@@ -557,6 +653,7 @@ class ImageApi {
         if (array_key_exists('date', $args)) $query['date'] = $args['date'];
         if (array_key_exists('random', $args)) $query['random'] = $args['random'];
         if (array_key_exists('resolution', $args)) $query['resolution'] = $args['resolution'];
+        if (array_key_exists('market', $args)) $query['market'] = $args['market'];
         if (array_key_exists('format', $args)) $query['format'] = $args['format'];
         if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
         return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
@@ -643,6 +740,25 @@ class ImageApi {
         if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
         if (array_key_exists('imageData', $args)) $body['imageData'] = $args['imageData'];
         return $this->c->request('POST', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
+    function postImageMatting(array $args = []) {
+        $path='/api/v1/image/matting';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        if (array_key_exists('background_color', $args)) $body['background_color'] = $args['background_color'];
+        if (array_key_exists('feather_px', $args)) $body['feather_px'] = $args['feather_px'];
+        if (array_key_exists('file', $args)) $body['file'] = $args['file'];
+        if (array_key_exists('image_base64', $args)) $body['image_base64'] = $args['image_base64'];
+        if (array_key_exists('image_name', $args)) $body['image_name'] = $args['image_name'];
+        if (array_key_exists('jpeg_quality', $args)) $body['jpeg_quality'] = $args['jpeg_quality'];
+        if (array_key_exists('model', $args)) $body['model'] = $args['model'];
+        if (array_key_exists('out_format', $args)) $body['out_format'] = $args['out_format'];
+        if (array_key_exists('output', $args)) $body['output'] = $args['output'];
+        if (array_key_exists('threshold', $args)) $body['threshold'] = $args['threshold'];
+        if (array_key_exists('url', $args)) $body['url'] = $args['url'];
+        return $this->c->request('POST', $path, $query, empty($body) ? null : $body, $disableCache, true, ['file']);
     }
     function postImageMotou(array $args = []) {
         $path='/api/v1/image/motou';
@@ -749,6 +865,7 @@ class MiscApi {
         if (array_key_exists('year', $args)) $query['year'] = $args['year'];
         if (array_key_exists('timezone', $args)) $query['timezone'] = $args['timezone'];
         if (array_key_exists('holiday_type', $args)) $query['holiday_type'] = $args['holiday_type'];
+        if (array_key_exists('region', $args)) $query['region'] = $args['region'];
         if (array_key_exists('include_nearby', $args)) $query['include_nearby'] = $args['include_nearby'];
         if (array_key_exists('nearby_limit', $args)) $query['nearby_limit'] = $args['nearby_limit'];
         if (array_key_exists('exclude_past', $args)) $query['exclude_past'] = $args['exclude_past'];
@@ -857,6 +974,7 @@ class MiscApi {
         if (array_key_exists('tracking_number', $args)) $query['tracking_number'] = $args['tracking_number'];
         if (array_key_exists('carrier_code', $args)) $query['carrier_code'] = $args['carrier_code'];
         if (array_key_exists('phone', $args)) $query['phone'] = $args['phone'];
+        if (array_key_exists('refresh', $args)) $query['refresh'] = $args['refresh'];
         if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
         return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
     }
@@ -1018,6 +1136,37 @@ class PoemApi {
         if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
         return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
     }
+    function getSayingDaily(array $args = []) {
+        $path='/api/v1/saying/daily';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('source', $args)) $query['source'] = $args['source'];
+        if (array_key_exists('category', $args)) $query['category'] = $args['category'];
+        if (array_key_exists('tag', $args)) $query['tag'] = $args['tag'];
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
+    function getSayingList(array $args = []) {
+        $path='/api/v1/saying/list';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('source', $args)) $query['source'] = $args['source'];
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
+    function getSayingMoment(array $args = []) {
+        $path='/api/v1/saying/moment';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('source', $args)) $query['source'] = $args['source'];
+        if (array_key_exists('category', $args)) $query['category'] = $args['category'];
+        if (array_key_exists('tag', $args)) $query['tag'] = $args['tag'];
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
     function getSayingRandom(array $args = []) {
         $path='/api/v1/saying/random';
         $query = [];
@@ -1030,6 +1179,31 @@ class PoemApi {
         if (array_key_exists('tag', $args)) $query['tag'] = $args['tag'];
         if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
         return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
+    function getSayingRecommend(array $args = []) {
+        $path='/api/v1/saying/recommend';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('scene', $args)) $query['scene'] = $args['scene'];
+        if (array_key_exists('source', $args)) $query['source'] = $args['source'];
+        if (array_key_exists('category', $args)) $query['category'] = $args['category'];
+        if (array_key_exists('tag', $args)) $query['tag'] = $args['tag'];
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
+    function postSayingMatch(array $args = []) {
+        $path='/api/v1/saying/match';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        if (array_key_exists('category', $args)) $body['category'] = $args['category'];
+        if (array_key_exists('limit', $args)) $body['limit'] = $args['limit'];
+        if (array_key_exists('source', $args)) $body['source'] = $args['source'];
+        if (array_key_exists('tag', $args)) $body['tag'] = $args['tag'];
+        if (array_key_exists('text', $args)) $body['text'] = $args['text'];
+        return $this->c->request('POST', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
     }
 }
 class RandomApi {
@@ -1174,6 +1348,23 @@ class SocialApi {
 }
 class StatusApi {
     private Client $c; function __construct(Client $c){ $this->c=$c; }
+    function getStatusInfo(array $args = []) {
+        $path='/api/v1/status/info';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
+    function getStatusOverview(array $args = []) {
+        $path='/api/v1/status/overview';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('days', $args)) $query['days'] = $args['days'];
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        return $this->c->request('GET', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
     function getStatusRatelimit(array $args = []) {
         $path='/api/v1/status/ratelimit';
         $query = [];
@@ -1418,6 +1609,23 @@ class WebparseApi {
         return $this->c->request('POST', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
     }
 }
+class DaiMaZhiXingApi {
+    private Client $c; function __construct(Client $c){ $this->c=$c; }
+    function postExecutionRun(array $args = []) {
+        $path='/api/v1/execution/run';
+        $query = [];
+        $body = [];
+        $disableCache = $this->c->readDisableCacheFlag($args);
+        if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        if (array_key_exists('code', $args)) $body['code'] = $args['code'];
+        if (array_key_exists('language', $args)) $body['language'] = $args['language'];
+        if (array_key_exists('network', $args)) $body['network'] = $args['network'];
+        if (array_key_exists('packs', $args)) $body['packs'] = $args['packs'];
+        if (array_key_exists('stdin', $args)) $body['stdin'] = $args['stdin'];
+        if (array_key_exists('timeout_ms', $args)) $body['timeout_ms'] = $args['timeout_ms'];
+        return $this->c->request('POST', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
+    }
+}
 class MinGanCiShiBieApi {
     private Client $c; function __construct(Client $c){ $this->c=$c; }
     function getSensitiveWordAnalyzeQuery(array $args = []) {
@@ -1435,6 +1643,7 @@ class MinGanCiShiBieApi {
         $body = [];
         $disableCache = $this->c->readDisableCacheFlag($args);
         if (array_key_exists('_t', $args)) $query['_t'] = $args['_t'];
+        if (array_key_exists('keyword', $args)) $body['keyword'] = $args['keyword'];
         if (array_key_exists('keywords', $args)) $body['keywords'] = $args['keywords'];
         return $this->c->request('POST', $path, $query, empty($body) ? null : $body, $disableCache, false, []);
     }

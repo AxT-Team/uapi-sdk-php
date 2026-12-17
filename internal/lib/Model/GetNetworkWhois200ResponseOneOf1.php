@@ -58,6 +58,7 @@ class GetNetworkWhois200ResponseOneOf1 implements ModelInterface, ArrayAccess, \
       * @var string[]
       */
     protected static $openAPITypes = [
+        'registered' => 'bool',
         'whois' => 'object'
     ];
 
@@ -69,6 +70,7 @@ class GetNetworkWhois200ResponseOneOf1 implements ModelInterface, ArrayAccess, \
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'registered' => null,
         'whois' => null
     ];
 
@@ -78,6 +80,7 @@ class GetNetworkWhois200ResponseOneOf1 implements ModelInterface, ArrayAccess, \
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'registered' => false,
         'whois' => false
     ];
 
@@ -167,6 +170,7 @@ class GetNetworkWhois200ResponseOneOf1 implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $attributeMap = [
+        'registered' => 'registered',
         'whois' => 'whois'
     ];
 
@@ -176,6 +180,7 @@ class GetNetworkWhois200ResponseOneOf1 implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $setters = [
+        'registered' => 'setRegistered',
         'whois' => 'setWhois'
     ];
 
@@ -185,6 +190,7 @@ class GetNetworkWhois200ResponseOneOf1 implements ModelInterface, ArrayAccess, \
      * @var string[]
      */
     protected static $getters = [
+        'registered' => 'getRegistered',
         'whois' => 'getWhois'
     ];
 
@@ -245,6 +251,7 @@ class GetNetworkWhois200ResponseOneOf1 implements ModelInterface, ArrayAccess, \
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('registered', $data ?? [], null);
         $this->setIfExists('whois', $data ?? [], null);
     }
 
@@ -289,6 +296,33 @@ class GetNetworkWhois200ResponseOneOf1 implements ModelInterface, ArrayAccess, \
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets registered
+     *
+     * @return bool|null
+     */
+    public function getRegistered()
+    {
+        return $this->container['registered'];
+    }
+
+    /**
+     * Sets registered
+     *
+     * @param bool|null $registered 域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。
+     *
+     * @return self
+     */
+    public function setRegistered($registered)
+    {
+        if (is_null($registered)) {
+            throw new \InvalidArgumentException('non-nullable registered cannot be null');
+        }
+        $this->container['registered'] = $registered;
+
+        return $this;
+    }
 
     /**
      * Gets whois

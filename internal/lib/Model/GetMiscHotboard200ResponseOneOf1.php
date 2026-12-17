@@ -35,6 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * GetMiscHotboard200ResponseOneOf1 Class Doc Comment
  *
  * @category Class
+ * @description 搜索模式
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

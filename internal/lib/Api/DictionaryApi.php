@@ -80,6 +80,9 @@ class DictionaryApi
         'getDictionaryLookup' => [
             'application/json',
         ],
+        'getDictionarySuggest' => [
+            'application/json',
+        ],
     ];
 
     /**
@@ -447,15 +450,16 @@ class DictionaryApi
      *
      * @param  string $word 要查询的英文单词，长度不超过 64 个字符。 (required)
      * @param  string|null $lang 目标语种。目前仅支持 en（默认）。 (optional, default to 'en')
+     * @param  string|null $engine 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDictionaryLookup'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\GetDictionaryLookup200Response|\OpenAPI\Client\Model\GetDictionaryLookup404Response|\OpenAPI\Client\Model\GetDictionaryLookup502Response
      */
-    public function getDictionaryLookup($word, $lang = 'en', string $contentType = self::contentTypes['getDictionaryLookup'][0])
+    public function getDictionaryLookup($word, $lang = 'en', $engine = null, string $contentType = self::contentTypes['getDictionaryLookup'][0])
     {
-        list($response) = $this->getDictionaryLookupWithHttpInfo($word, $lang, $contentType);
+        list($response) = $this->getDictionaryLookupWithHttpInfo($word, $lang, $engine, $contentType);
         return $response;
     }
 
@@ -466,15 +470,16 @@ class DictionaryApi
      *
      * @param  string $word 要查询的英文单词，长度不超过 64 个字符。 (required)
      * @param  string|null $lang 目标语种。目前仅支持 en（默认）。 (optional, default to 'en')
+     * @param  string|null $engine 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDictionaryLookup'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\GetDictionaryLookup200Response|\OpenAPI\Client\Model\GetDictionaryLookup404Response|\OpenAPI\Client\Model\GetDictionaryLookup502Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getDictionaryLookupWithHttpInfo($word, $lang = 'en', string $contentType = self::contentTypes['getDictionaryLookup'][0])
+    public function getDictionaryLookupWithHttpInfo($word, $lang = 'en', $engine = null, string $contentType = self::contentTypes['getDictionaryLookup'][0])
     {
-        $request = $this->getDictionaryLookupRequest($word, $lang, $contentType);
+        $request = $this->getDictionaryLookupRequest($word, $lang, $engine, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -580,14 +585,15 @@ class DictionaryApi
      *
      * @param  string $word 要查询的英文单词，长度不超过 64 个字符。 (required)
      * @param  string|null $lang 目标语种。目前仅支持 en（默认）。 (optional, default to 'en')
+     * @param  string|null $engine 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDictionaryLookup'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDictionaryLookupAsync($word, $lang = 'en', string $contentType = self::contentTypes['getDictionaryLookup'][0])
+    public function getDictionaryLookupAsync($word, $lang = 'en', $engine = null, string $contentType = self::contentTypes['getDictionaryLookup'][0])
     {
-        return $this->getDictionaryLookupAsyncWithHttpInfo($word, $lang, $contentType)
+        return $this->getDictionaryLookupAsyncWithHttpInfo($word, $lang, $engine, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -602,15 +608,16 @@ class DictionaryApi
      *
      * @param  string $word 要查询的英文单词，长度不超过 64 个字符。 (required)
      * @param  string|null $lang 目标语种。目前仅支持 en（默认）。 (optional, default to 'en')
+     * @param  string|null $engine 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDictionaryLookup'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDictionaryLookupAsyncWithHttpInfo($word, $lang = 'en', string $contentType = self::contentTypes['getDictionaryLookup'][0])
+    public function getDictionaryLookupAsyncWithHttpInfo($word, $lang = 'en', $engine = null, string $contentType = self::contentTypes['getDictionaryLookup'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetDictionaryLookup200Response';
-        $request = $this->getDictionaryLookupRequest($word, $lang, $contentType);
+        $request = $this->getDictionaryLookupRequest($word, $lang, $engine, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -653,12 +660,13 @@ class DictionaryApi
      *
      * @param  string $word 要查询的英文单词，长度不超过 64 个字符。 (required)
      * @param  string|null $lang 目标语种。目前仅支持 en（默认）。 (optional, default to 'en')
+     * @param  string|null $engine 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDictionaryLookup'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getDictionaryLookupRequest($word, $lang = 'en', string $contentType = self::contentTypes['getDictionaryLookup'][0])
+    public function getDictionaryLookupRequest($word, $lang = 'en', $engine = null, string $contentType = self::contentTypes['getDictionaryLookup'][0])
     {
 
         // verify the required parameter 'word' is set
@@ -667,6 +675,7 @@ class DictionaryApi
                 'Missing the required parameter $word when calling getDictionaryLookup'
             );
         }
+
 
 
 
@@ -691,6 +700,319 @@ class DictionaryApi
             $lang,
             'lang', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $engine,
+            'engine', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getDictionarySuggest
+     *
+     * 词典推荐语
+     *
+     * @param  string $q 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 (required)
+     * @param  int|null $limit 最多返回多少条候选词。默认 10，最大 30。 (optional, default to 10)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDictionarySuggest'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\GetDictionarySuggest200Response|\OpenAPI\Client\Model\GetDictionarySuggest502Response
+     */
+    public function getDictionarySuggest($q, $limit = 10, string $contentType = self::contentTypes['getDictionarySuggest'][0])
+    {
+        list($response) = $this->getDictionarySuggestWithHttpInfo($q, $limit, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getDictionarySuggestWithHttpInfo
+     *
+     * 词典推荐语
+     *
+     * @param  string $q 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 (required)
+     * @param  int|null $limit 最多返回多少条候选词。默认 10，最大 30。 (optional, default to 10)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDictionarySuggest'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\GetDictionarySuggest200Response|\OpenAPI\Client\Model\GetDictionarySuggest502Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getDictionarySuggestWithHttpInfo($q, $limit = 10, string $contentType = self::contentTypes['getDictionarySuggest'][0])
+    {
+        $request = $this->getDictionarySuggestRequest($q, $limit, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\GetDictionarySuggest200Response',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\GetDictionarySuggest502Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\OpenAPI\Client\Model\GetDictionarySuggest200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\GetDictionarySuggest200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\GetDictionarySuggest502Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getDictionarySuggestAsync
+     *
+     * 词典推荐语
+     *
+     * @param  string $q 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 (required)
+     * @param  int|null $limit 最多返回多少条候选词。默认 10，最大 30。 (optional, default to 10)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDictionarySuggest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getDictionarySuggestAsync($q, $limit = 10, string $contentType = self::contentTypes['getDictionarySuggest'][0])
+    {
+        return $this->getDictionarySuggestAsyncWithHttpInfo($q, $limit, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getDictionarySuggestAsyncWithHttpInfo
+     *
+     * 词典推荐语
+     *
+     * @param  string $q 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 (required)
+     * @param  int|null $limit 最多返回多少条候选词。默认 10，最大 30。 (optional, default to 10)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDictionarySuggest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getDictionarySuggestAsyncWithHttpInfo($q, $limit = 10, string $contentType = self::contentTypes['getDictionarySuggest'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\GetDictionarySuggest200Response';
+        $request = $this->getDictionarySuggestRequest($q, $limit, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getDictionarySuggest'
+     *
+     * @param  string $q 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 (required)
+     * @param  int|null $limit 最多返回多少条候选词。默认 10，最大 30。 (optional, default to 10)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDictionarySuggest'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getDictionarySuggestRequest($q, $limit = 10, string $contentType = self::contentTypes['getDictionarySuggest'][0])
+    {
+
+        // verify the required parameter 'q' is set
+        if ($q === null || (is_array($q) && count($q) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $q when calling getDictionarySuggest'
+            );
+        }
+
+        if ($limit !== null && $limit > 30) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling DictionaryApi.getDictionarySuggest, must be smaller than or equal to 30.');
+        }
+        if ($limit !== null && $limit < 0) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling DictionaryApi.getDictionarySuggest, must be bigger than or equal to 0.');
+        }
+        
+
+        $resourcePath = '/dictionary/suggest';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $q,
+            'q', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
             'form', // style
             true, // explode
             false // required

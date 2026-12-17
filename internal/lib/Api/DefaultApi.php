@@ -80,6 +80,9 @@ class DefaultApi
         'getSensitiveWordAnalyzeQuery' => [
             'application/json',
         ],
+        'postExecutionRun' => [
+            'application/json',
+        ],
         'postSearchAggregate' => [
             'application/json',
         ],
@@ -686,11 +689,338 @@ class DefaultApi
     }
 
     /**
+     * Operation postExecutionRun
+     *
+     * 在线运行代码
+     *
+     * @param  \OpenAPI\Client\Model\PostExecutionRunRequest $post_execution_run_request 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。 (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postExecutionRun'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\PostExecutionRun200Response|\OpenAPI\Client\Model\PostExecutionRun400Response|\OpenAPI\Client\Model\PostExecutionRun413Response|\OpenAPI\Client\Model\PostExecutionRun503Response|\OpenAPI\Client\Model\PostExecutionRun504Response
+     */
+    public function postExecutionRun($post_execution_run_request, string $contentType = self::contentTypes['postExecutionRun'][0])
+    {
+        list($response) = $this->postExecutionRunWithHttpInfo($post_execution_run_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation postExecutionRunWithHttpInfo
+     *
+     * 在线运行代码
+     *
+     * @param  \OpenAPI\Client\Model\PostExecutionRunRequest $post_execution_run_request 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。 (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postExecutionRun'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\PostExecutionRun200Response|\OpenAPI\Client\Model\PostExecutionRun400Response|\OpenAPI\Client\Model\PostExecutionRun413Response|\OpenAPI\Client\Model\PostExecutionRun503Response|\OpenAPI\Client\Model\PostExecutionRun504Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function postExecutionRunWithHttpInfo($post_execution_run_request, string $contentType = self::contentTypes['postExecutionRun'][0])
+    {
+        $request = $this->postExecutionRunRequest($post_execution_run_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\PostExecutionRun200Response',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\PostExecutionRun400Response',
+                        $request,
+                        $response,
+                    );
+                case 413:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\PostExecutionRun413Response',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\PostExecutionRun503Response',
+                        $request,
+                        $response,
+                    );
+                case 504:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\PostExecutionRun504Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\OpenAPI\Client\Model\PostExecutionRun200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostExecutionRun200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostExecutionRun400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 413:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostExecutionRun413Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostExecutionRun503Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 504:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostExecutionRun504Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation postExecutionRunAsync
+     *
+     * 在线运行代码
+     *
+     * @param  \OpenAPI\Client\Model\PostExecutionRunRequest $post_execution_run_request 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。 (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postExecutionRun'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postExecutionRunAsync($post_execution_run_request, string $contentType = self::contentTypes['postExecutionRun'][0])
+    {
+        return $this->postExecutionRunAsyncWithHttpInfo($post_execution_run_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation postExecutionRunAsyncWithHttpInfo
+     *
+     * 在线运行代码
+     *
+     * @param  \OpenAPI\Client\Model\PostExecutionRunRequest $post_execution_run_request 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。 (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postExecutionRun'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postExecutionRunAsyncWithHttpInfo($post_execution_run_request, string $contentType = self::contentTypes['postExecutionRun'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\PostExecutionRun200Response';
+        $request = $this->postExecutionRunRequest($post_execution_run_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'postExecutionRun'
+     *
+     * @param  \OpenAPI\Client\Model\PostExecutionRunRequest $post_execution_run_request 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。 (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postExecutionRun'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function postExecutionRunRequest($post_execution_run_request, string $contentType = self::contentTypes['postExecutionRun'][0])
+    {
+
+        // verify the required parameter 'post_execution_run_request' is set
+        if ($post_execution_run_request === null || (is_array($post_execution_run_request) && count($post_execution_run_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $post_execution_run_request when calling postExecutionRun'
+            );
+        }
+
+
+        $resourcePath = '/execution/run';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($post_execution_run_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($post_execution_run_request));
+            } else {
+                $httpBody = $post_execution_run_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation postSearchAggregate
      *
      * 智能搜索
      *
-     * @param  \OpenAPI\Client\Model\PostSearchAggregateRequest $post_search_aggregate_request  (required)
+     * @param  \OpenAPI\Client\Model\PostSearchAggregateRequest $post_search_aggregate_request post_search_aggregate_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSearchAggregate'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -708,7 +1038,7 @@ class DefaultApi
      *
      * 智能搜索
      *
-     * @param  \OpenAPI\Client\Model\PostSearchAggregateRequest $post_search_aggregate_request  (required)
+     * @param  \OpenAPI\Client\Model\PostSearchAggregateRequest $post_search_aggregate_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSearchAggregate'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -849,7 +1179,7 @@ class DefaultApi
      *
      * 智能搜索
      *
-     * @param  \OpenAPI\Client\Model\PostSearchAggregateRequest $post_search_aggregate_request  (required)
+     * @param  \OpenAPI\Client\Model\PostSearchAggregateRequest $post_search_aggregate_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSearchAggregate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -870,7 +1200,7 @@ class DefaultApi
      *
      * 智能搜索
      *
-     * @param  \OpenAPI\Client\Model\PostSearchAggregateRequest $post_search_aggregate_request  (required)
+     * @param  \OpenAPI\Client\Model\PostSearchAggregateRequest $post_search_aggregate_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSearchAggregate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -920,7 +1250,7 @@ class DefaultApi
     /**
      * Create request for operation 'postSearchAggregate'
      *
-     * @param  \OpenAPI\Client\Model\PostSearchAggregateRequest $post_search_aggregate_request  (required)
+     * @param  \OpenAPI\Client\Model\PostSearchAggregateRequest $post_search_aggregate_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSearchAggregate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1013,7 +1343,7 @@ class DefaultApi
      *
      * 分析敏感词
      *
-     * @param  \OpenAPI\Client\Model\PostSensitiveWordAnalyzeRequest $post_sensitive_word_analyze_request 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。 (required)
+     * @param  \OpenAPI\Client\Model\PostSensitiveWordAnalyzeRequest $post_sensitive_word_analyze_request 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。 (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSensitiveWordAnalyze'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1031,7 +1361,7 @@ class DefaultApi
      *
      * 分析敏感词
      *
-     * @param  \OpenAPI\Client\Model\PostSensitiveWordAnalyzeRequest $post_sensitive_word_analyze_request 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。 (required)
+     * @param  \OpenAPI\Client\Model\PostSensitiveWordAnalyzeRequest $post_sensitive_word_analyze_request 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。 (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSensitiveWordAnalyze'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1158,7 +1488,7 @@ class DefaultApi
      *
      * 分析敏感词
      *
-     * @param  \OpenAPI\Client\Model\PostSensitiveWordAnalyzeRequest $post_sensitive_word_analyze_request 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。 (required)
+     * @param  \OpenAPI\Client\Model\PostSensitiveWordAnalyzeRequest $post_sensitive_word_analyze_request 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。 (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSensitiveWordAnalyze'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1179,7 +1509,7 @@ class DefaultApi
      *
      * 分析敏感词
      *
-     * @param  \OpenAPI\Client\Model\PostSensitiveWordAnalyzeRequest $post_sensitive_word_analyze_request 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。 (required)
+     * @param  \OpenAPI\Client\Model\PostSensitiveWordAnalyzeRequest $post_sensitive_word_analyze_request 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。 (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSensitiveWordAnalyze'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1229,7 +1559,7 @@ class DefaultApi
     /**
      * Create request for operation 'postSensitiveWordAnalyze'
      *
-     * @param  \OpenAPI\Client\Model\PostSensitiveWordAnalyzeRequest $post_sensitive_word_analyze_request 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。 (required)
+     * @param  \OpenAPI\Client\Model\PostSensitiveWordAnalyzeRequest $post_sensitive_word_analyze_request 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。 (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSensitiveWordAnalyze'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1327,7 +1657,7 @@ class DefaultApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\PostSensitiveWordQuickCheck200Response|\OpenAPI\Client\Model\PostTextAnalyze400Response
+     * @return \OpenAPI\Client\Model\PostSensitiveWordQuickCheck200Response|\OpenAPI\Client\Model\PostTextAnalyze400Response|\OpenAPI\Client\Model\PostSensitiveWordQuickCheck413Response
      */
     public function postSensitiveWordQuickCheck($post_sensitive_word_quick_check_request, string $contentType = self::contentTypes['postSensitiveWordQuickCheck'][0])
     {
@@ -1345,7 +1675,7 @@ class DefaultApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\PostSensitiveWordQuickCheck200Response|\OpenAPI\Client\Model\PostTextAnalyze400Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\PostSensitiveWordQuickCheck200Response|\OpenAPI\Client\Model\PostTextAnalyze400Response|\OpenAPI\Client\Model\PostSensitiveWordQuickCheck413Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postSensitiveWordQuickCheckWithHttpInfo($post_sensitive_word_quick_check_request, string $contentType = self::contentTypes['postSensitiveWordQuickCheck'][0])
     {
@@ -1387,6 +1717,12 @@ class DefaultApi
                         $request,
                         $response,
                     );
+                case 413:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\PostSensitiveWordQuickCheck413Response',
+                        $request,
+                        $response,
+                    );
             }
 
             
@@ -1423,6 +1759,14 @@ class DefaultApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\OpenAPI\Client\Model\PostTextAnalyze400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 413:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostSensitiveWordQuickCheck413Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

@@ -101,6 +101,9 @@ class ImageApi
         'postImageFrombase64' => [
             'application/json',
         ],
+        'postImageMatting' => [
+            'multipart/form-data',
+        ],
         'postImageMotou' => [
             'multipart/form-data',
         ],
@@ -463,7 +466,7 @@ class ImageApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['image/png', 'application/json', ],
+            ['image/*', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -523,6 +526,7 @@ class ImageApi
      * @param  string|null $date 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。 (optional)
      * @param  bool|null $random 是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。 (optional, default to false)
      * @param  string|null $resolution 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。 (optional, default to '4k')
+     * @param  string|null $market 壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。 (optional, default to 'zh-CN')
      * @param  string|null $format 响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。 (optional, default to 'image')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getImageBingDaily'] to see the possible values for this operation
      *
@@ -530,9 +534,9 @@ class ImageApi
      * @throws \InvalidArgumentException
      * @return \SplFileObject|\OpenAPI\Client\Model\GetImageBingDaily400Response|\OpenAPI\Client\Model\GetImageBingDaily404Response|\OpenAPI\Client\Model\GetImageBingDaily500Response
      */
-    public function getImageBingDaily($date = null, $random = false, $resolution = '4k', $format = 'image', string $contentType = self::contentTypes['getImageBingDaily'][0])
+    public function getImageBingDaily($date = null, $random = false, $resolution = '4k', $market = 'zh-CN', $format = 'image', string $contentType = self::contentTypes['getImageBingDaily'][0])
     {
-        list($response) = $this->getImageBingDailyWithHttpInfo($date, $random, $resolution, $format, $contentType);
+        list($response) = $this->getImageBingDailyWithHttpInfo($date, $random, $resolution, $market, $format, $contentType);
         return $response;
     }
 
@@ -544,6 +548,7 @@ class ImageApi
      * @param  string|null $date 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。 (optional)
      * @param  bool|null $random 是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。 (optional, default to false)
      * @param  string|null $resolution 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。 (optional, default to '4k')
+     * @param  string|null $market 壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。 (optional, default to 'zh-CN')
      * @param  string|null $format 响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。 (optional, default to 'image')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getImageBingDaily'] to see the possible values for this operation
      *
@@ -551,9 +556,9 @@ class ImageApi
      * @throws \InvalidArgumentException
      * @return array of \SplFileObject|\OpenAPI\Client\Model\GetImageBingDaily400Response|\OpenAPI\Client\Model\GetImageBingDaily404Response|\OpenAPI\Client\Model\GetImageBingDaily500Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getImageBingDailyWithHttpInfo($date = null, $random = false, $resolution = '4k', $format = 'image', string $contentType = self::contentTypes['getImageBingDaily'][0])
+    public function getImageBingDailyWithHttpInfo($date = null, $random = false, $resolution = '4k', $market = 'zh-CN', $format = 'image', string $contentType = self::contentTypes['getImageBingDaily'][0])
     {
-        $request = $this->getImageBingDailyRequest($date, $random, $resolution, $format, $contentType);
+        $request = $this->getImageBingDailyRequest($date, $random, $resolution, $market, $format, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -674,15 +679,16 @@ class ImageApi
      * @param  string|null $date 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。 (optional)
      * @param  bool|null $random 是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。 (optional, default to false)
      * @param  string|null $resolution 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。 (optional, default to '4k')
+     * @param  string|null $market 壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。 (optional, default to 'zh-CN')
      * @param  string|null $format 响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。 (optional, default to 'image')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getImageBingDaily'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getImageBingDailyAsync($date = null, $random = false, $resolution = '4k', $format = 'image', string $contentType = self::contentTypes['getImageBingDaily'][0])
+    public function getImageBingDailyAsync($date = null, $random = false, $resolution = '4k', $market = 'zh-CN', $format = 'image', string $contentType = self::contentTypes['getImageBingDaily'][0])
     {
-        return $this->getImageBingDailyAsyncWithHttpInfo($date, $random, $resolution, $format, $contentType)
+        return $this->getImageBingDailyAsyncWithHttpInfo($date, $random, $resolution, $market, $format, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -698,16 +704,17 @@ class ImageApi
      * @param  string|null $date 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。 (optional)
      * @param  bool|null $random 是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。 (optional, default to false)
      * @param  string|null $resolution 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。 (optional, default to '4k')
+     * @param  string|null $market 壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。 (optional, default to 'zh-CN')
      * @param  string|null $format 响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。 (optional, default to 'image')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getImageBingDaily'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getImageBingDailyAsyncWithHttpInfo($date = null, $random = false, $resolution = '4k', $format = 'image', string $contentType = self::contentTypes['getImageBingDaily'][0])
+    public function getImageBingDailyAsyncWithHttpInfo($date = null, $random = false, $resolution = '4k', $market = 'zh-CN', $format = 'image', string $contentType = self::contentTypes['getImageBingDaily'][0])
     {
         $returnType = '\SplFileObject';
-        $request = $this->getImageBingDailyRequest($date, $random, $resolution, $format, $contentType);
+        $request = $this->getImageBingDailyRequest($date, $random, $resolution, $market, $format, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -751,14 +758,16 @@ class ImageApi
      * @param  string|null $date 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。 (optional)
      * @param  bool|null $random 是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。 (optional, default to false)
      * @param  string|null $resolution 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。 (optional, default to '4k')
+     * @param  string|null $market 壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。 (optional, default to 'zh-CN')
      * @param  string|null $format 响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。 (optional, default to 'image')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getImageBingDaily'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getImageBingDailyRequest($date = null, $random = false, $resolution = '4k', $format = 'image', string $contentType = self::contentTypes['getImageBingDaily'][0])
+    public function getImageBingDailyRequest($date = null, $random = false, $resolution = '4k', $market = 'zh-CN', $format = 'image', string $contentType = self::contentTypes['getImageBingDaily'][0])
     {
+
 
 
 
@@ -801,6 +810,15 @@ class ImageApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $market,
+            'market', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $format,
             'format', // param base name
             'string', // openApiType
@@ -813,7 +831,7 @@ class ImageApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['image/jpeg', 'application/json', ],
+            ['image/webp', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -2484,7 +2502,7 @@ class ImageApi
 
         $multipart = true;
         $headers = $this->headerSelector->selectHeaders(
-            ['image/png', 'application/json', ],
+            ['image/*', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -3040,7 +3058,7 @@ class ImageApi
      *
      * 通过Base64编码上传图片
      *
-     * @param  \OpenAPI\Client\Model\PostImageFrombase64Request $post_image_frombase64_request  (required)
+     * @param  \OpenAPI\Client\Model\PostImageFrombase64Request $post_image_frombase64_request post_image_frombase64_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postImageFrombase64'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -3058,7 +3076,7 @@ class ImageApi
      *
      * 通过Base64编码上传图片
      *
-     * @param  \OpenAPI\Client\Model\PostImageFrombase64Request $post_image_frombase64_request  (required)
+     * @param  \OpenAPI\Client\Model\PostImageFrombase64Request $post_image_frombase64_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postImageFrombase64'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -3171,7 +3189,7 @@ class ImageApi
      *
      * 通过Base64编码上传图片
      *
-     * @param  \OpenAPI\Client\Model\PostImageFrombase64Request $post_image_frombase64_request  (required)
+     * @param  \OpenAPI\Client\Model\PostImageFrombase64Request $post_image_frombase64_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postImageFrombase64'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -3192,7 +3210,7 @@ class ImageApi
      *
      * 通过Base64编码上传图片
      *
-     * @param  \OpenAPI\Client\Model\PostImageFrombase64Request $post_image_frombase64_request  (required)
+     * @param  \OpenAPI\Client\Model\PostImageFrombase64Request $post_image_frombase64_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postImageFrombase64'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -3242,7 +3260,7 @@ class ImageApi
     /**
      * Create request for operation 'postImageFrombase64'
      *
-     * @param  \OpenAPI\Client\Model\PostImageFrombase64Request $post_image_frombase64_request  (required)
+     * @param  \OpenAPI\Client\Model\PostImageFrombase64Request $post_image_frombase64_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postImageFrombase64'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -3285,6 +3303,416 @@ class ImageApi
                 $httpBody = $post_image_frombase64_request;
             }
         } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation postImageMatting
+     *
+     * 图片抠图（背景移除）
+     *
+     * @param  string|null $background_color 合成的底色。仅在 output&#x3D;background 时生效。 (optional)
+     * @param  int|null $feather_px 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 (optional)
+     * @param  \SplFileObject|null $file 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 (optional)
+     * @param  string|null $image_base64 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 (optional)
+     * @param  string|null $image_name 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 (optional)
+     * @param  int|null $jpeg_quality JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。 (optional)
+     * @param  string|null $model 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 (optional, default to 'general')
+     * @param  string|null $out_format 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 (optional, default to 'png')
+     * @param  string|null $output 输出内容的形态。不传时默认输出 cutout。 (optional, default to 'cutout')
+     * @param  float|null $threshold alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 (optional)
+     * @param  string|null $url 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postImageMatting'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\PostImageMatting200Response|\OpenAPI\Client\Model\PostImageMatting400Response|\OpenAPI\Client\Model\PostImageMatting413Response|\OpenAPI\Client\Model\PostImageMatting415Response|\OpenAPI\Client\Model\PostImageMatting502Response|\OpenAPI\Client\Model\PostImageMatting503Response
+     */
+    public function postImageMatting($background_color = null, $feather_px = null, $file = null, $image_base64 = null, $image_name = null, $jpeg_quality = null, $model = 'general', $out_format = 'png', $output = 'cutout', $threshold = null, $url = null, string $contentType = self::contentTypes['postImageMatting'][0])
+    {
+        list($response) = $this->postImageMattingWithHttpInfo($background_color, $feather_px, $file, $image_base64, $image_name, $jpeg_quality, $model, $out_format, $output, $threshold, $url, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation postImageMattingWithHttpInfo
+     *
+     * 图片抠图（背景移除）
+     *
+     * @param  string|null $background_color 合成的底色。仅在 output&#x3D;background 时生效。 (optional)
+     * @param  int|null $feather_px 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 (optional)
+     * @param  \SplFileObject|null $file 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 (optional)
+     * @param  string|null $image_base64 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 (optional)
+     * @param  string|null $image_name 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 (optional)
+     * @param  int|null $jpeg_quality JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。 (optional)
+     * @param  string|null $model 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 (optional, default to 'general')
+     * @param  string|null $out_format 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 (optional, default to 'png')
+     * @param  string|null $output 输出内容的形态。不传时默认输出 cutout。 (optional, default to 'cutout')
+     * @param  float|null $threshold alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 (optional)
+     * @param  string|null $url 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postImageMatting'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\PostImageMatting200Response|\OpenAPI\Client\Model\PostImageMatting400Response|\OpenAPI\Client\Model\PostImageMatting413Response|\OpenAPI\Client\Model\PostImageMatting415Response|\OpenAPI\Client\Model\PostImageMatting502Response|\OpenAPI\Client\Model\PostImageMatting503Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function postImageMattingWithHttpInfo($background_color = null, $feather_px = null, $file = null, $image_base64 = null, $image_name = null, $jpeg_quality = null, $model = 'general', $out_format = 'png', $output = 'cutout', $threshold = null, $url = null, string $contentType = self::contentTypes['postImageMatting'][0])
+    {
+        $request = $this->postImageMattingRequest($background_color, $feather_px, $file, $image_base64, $image_name, $jpeg_quality, $model, $out_format, $output, $threshold, $url, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\PostImageMatting200Response',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\PostImageMatting400Response',
+                        $request,
+                        $response,
+                    );
+                case 413:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\PostImageMatting413Response',
+                        $request,
+                        $response,
+                    );
+                case 415:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\PostImageMatting415Response',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\PostImageMatting502Response',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\PostImageMatting503Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\OpenAPI\Client\Model\PostImageMatting200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostImageMatting200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostImageMatting400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 413:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostImageMatting413Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 415:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostImageMatting415Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostImageMatting502Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostImageMatting503Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation postImageMattingAsync
+     *
+     * 图片抠图（背景移除）
+     *
+     * @param  string|null $background_color 合成的底色。仅在 output&#x3D;background 时生效。 (optional)
+     * @param  int|null $feather_px 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 (optional)
+     * @param  \SplFileObject|null $file 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 (optional)
+     * @param  string|null $image_base64 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 (optional)
+     * @param  string|null $image_name 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 (optional)
+     * @param  int|null $jpeg_quality JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。 (optional)
+     * @param  string|null $model 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 (optional, default to 'general')
+     * @param  string|null $out_format 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 (optional, default to 'png')
+     * @param  string|null $output 输出内容的形态。不传时默认输出 cutout。 (optional, default to 'cutout')
+     * @param  float|null $threshold alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 (optional)
+     * @param  string|null $url 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postImageMatting'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postImageMattingAsync($background_color = null, $feather_px = null, $file = null, $image_base64 = null, $image_name = null, $jpeg_quality = null, $model = 'general', $out_format = 'png', $output = 'cutout', $threshold = null, $url = null, string $contentType = self::contentTypes['postImageMatting'][0])
+    {
+        return $this->postImageMattingAsyncWithHttpInfo($background_color, $feather_px, $file, $image_base64, $image_name, $jpeg_quality, $model, $out_format, $output, $threshold, $url, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation postImageMattingAsyncWithHttpInfo
+     *
+     * 图片抠图（背景移除）
+     *
+     * @param  string|null $background_color 合成的底色。仅在 output&#x3D;background 时生效。 (optional)
+     * @param  int|null $feather_px 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 (optional)
+     * @param  \SplFileObject|null $file 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 (optional)
+     * @param  string|null $image_base64 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 (optional)
+     * @param  string|null $image_name 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 (optional)
+     * @param  int|null $jpeg_quality JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。 (optional)
+     * @param  string|null $model 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 (optional, default to 'general')
+     * @param  string|null $out_format 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 (optional, default to 'png')
+     * @param  string|null $output 输出内容的形态。不传时默认输出 cutout。 (optional, default to 'cutout')
+     * @param  float|null $threshold alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 (optional)
+     * @param  string|null $url 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postImageMatting'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postImageMattingAsyncWithHttpInfo($background_color = null, $feather_px = null, $file = null, $image_base64 = null, $image_name = null, $jpeg_quality = null, $model = 'general', $out_format = 'png', $output = 'cutout', $threshold = null, $url = null, string $contentType = self::contentTypes['postImageMatting'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\PostImageMatting200Response';
+        $request = $this->postImageMattingRequest($background_color, $feather_px, $file, $image_base64, $image_name, $jpeg_quality, $model, $out_format, $output, $threshold, $url, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'postImageMatting'
+     *
+     * @param  string|null $background_color 合成的底色。仅在 output&#x3D;background 时生效。 (optional)
+     * @param  int|null $feather_px 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 (optional)
+     * @param  \SplFileObject|null $file 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 (optional)
+     * @param  string|null $image_base64 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 (optional)
+     * @param  string|null $image_name 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 (optional)
+     * @param  int|null $jpeg_quality JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。 (optional)
+     * @param  string|null $model 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 (optional, default to 'general')
+     * @param  string|null $out_format 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 (optional, default to 'png')
+     * @param  string|null $output 输出内容的形态。不传时默认输出 cutout。 (optional, default to 'cutout')
+     * @param  float|null $threshold alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 (optional)
+     * @param  string|null $url 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postImageMatting'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function postImageMattingRequest($background_color = null, $feather_px = null, $file = null, $image_base64 = null, $image_name = null, $jpeg_quality = null, $model = 'general', $out_format = 'png', $output = 'cutout', $threshold = null, $url = null, string $contentType = self::contentTypes['postImageMatting'][0])
+    {
+
+
+
+
+
+
+        if ($jpeg_quality !== null && $jpeg_quality > 100) {
+            throw new \InvalidArgumentException('invalid value for "$jpeg_quality" when calling ImageApi.postImageMatting, must be smaller than or equal to 100.');
+        }
+        if ($jpeg_quality !== null && $jpeg_quality < 1) {
+            throw new \InvalidArgumentException('invalid value for "$jpeg_quality" when calling ImageApi.postImageMatting, must be bigger than or equal to 1.');
+        }
+        
+
+
+
+
+
+
+        $resourcePath = '/image/matting';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+        // form params
+        $formDataProcessor = new FormDataProcessor();
+
+        $formData = $formDataProcessor->prepare([
+            'background_color' => $background_color,
+            'feather_px' => $feather_px,
+            'file' => $file,
+            'image_base64' => $image_base64,
+            'image_name' => $image_name,
+            'jpeg_quality' => $jpeg_quality,
+            'model' => $model,
+            'out_format' => $out_format,
+            'output' => $output,
+            'threshold' => $threshold,
+            'url' => $url,
+        ]);
+
+        $formParams = $formDataProcessor->flatten($formData);
+        $multipart = $formDataProcessor->has_file;
+
+        $multipart = true;
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4924,7 +5352,7 @@ class ImageApi
 
         $multipart = true;
         $headers = $this->headerSelector->selectHeaders(
-            ['image/png', 'application/json', ],
+            ['image/*', 'application/json', ],
             $contentType,
             $multipart
         );

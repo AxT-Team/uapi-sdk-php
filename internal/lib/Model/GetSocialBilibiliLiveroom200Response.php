@@ -125,7 +125,7 @@ class GetSocialBilibiliLiveroom200Response implements ModelInterface, ArrayAcces
         'keyframe' => false,
         'live_status' => false,
         'live_time' => false,
-        'new_pendants' => true,
+        'new_pendants' => false,
         'online' => false,
         'parent_area_id' => false,
         'parent_area_name' => false,
@@ -712,14 +712,7 @@ class GetSocialBilibiliLiveroom200Response implements ModelInterface, ArrayAcces
     public function setNewPendants($new_pendants)
     {
         if (is_null($new_pendants)) {
-            array_push($this->openAPINullablesSetToNull, 'new_pendants');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('new_pendants', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable new_pendants cannot be null');
         }
         $this->container['new_pendants'] = $new_pendants;
 

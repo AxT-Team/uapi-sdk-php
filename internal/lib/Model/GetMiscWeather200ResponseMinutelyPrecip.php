@@ -35,7 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * GetMiscWeather200ResponseMinutelyPrecip Class Doc Comment
  *
  * @category Class
- * @description 分钟级降水预报（minutely&#x3D;true 时返回，仅国内城市可用，精确到2分钟）
+ * @description 分钟级降水预报（minutely&#x3D;true 时返回）。国内城市精确到2分钟，国际城市通常为15分钟粒度，部分欧洲城市可达5分钟
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -59,6 +59,7 @@ class GetMiscWeather200ResponseMinutelyPrecip implements ModelInterface, ArrayAc
       */
     protected static $openAPITypes = [
         'data' => '\OpenAPI\Client\Model\GetMiscWeather200ResponseMinutelyPrecipDataInner[]',
+        'granularity_minutes' => 'float',
         'summary' => 'string',
         'update_time' => 'string'
     ];
@@ -72,6 +73,7 @@ class GetMiscWeather200ResponseMinutelyPrecip implements ModelInterface, ArrayAc
       */
     protected static $openAPIFormats = [
         'data' => null,
+        'granularity_minutes' => null,
         'summary' => null,
         'update_time' => null
     ];
@@ -83,6 +85,7 @@ class GetMiscWeather200ResponseMinutelyPrecip implements ModelInterface, ArrayAc
       */
     protected static array $openAPINullables = [
         'data' => false,
+        'granularity_minutes' => false,
         'summary' => false,
         'update_time' => false
     ];
@@ -174,6 +177,7 @@ class GetMiscWeather200ResponseMinutelyPrecip implements ModelInterface, ArrayAc
      */
     protected static $attributeMap = [
         'data' => 'data',
+        'granularity_minutes' => 'granularity_minutes',
         'summary' => 'summary',
         'update_time' => 'update_time'
     ];
@@ -185,6 +189,7 @@ class GetMiscWeather200ResponseMinutelyPrecip implements ModelInterface, ArrayAc
      */
     protected static $setters = [
         'data' => 'setData',
+        'granularity_minutes' => 'setGranularityMinutes',
         'summary' => 'setSummary',
         'update_time' => 'setUpdateTime'
     ];
@@ -196,6 +201,7 @@ class GetMiscWeather200ResponseMinutelyPrecip implements ModelInterface, ArrayAc
      */
     protected static $getters = [
         'data' => 'getData',
+        'granularity_minutes' => 'getGranularityMinutes',
         'summary' => 'getSummary',
         'update_time' => 'getUpdateTime'
     ];
@@ -258,6 +264,7 @@ class GetMiscWeather200ResponseMinutelyPrecip implements ModelInterface, ArrayAc
     public function __construct(?array $data = null)
     {
         $this->setIfExists('data', $data ?? [], null);
+        $this->setIfExists('granularity_minutes', $data ?? [], null);
         $this->setIfExists('summary', $data ?? [], null);
         $this->setIfExists('update_time', $data ?? [], null);
     }
@@ -317,7 +324,7 @@ class GetMiscWeather200ResponseMinutelyPrecip implements ModelInterface, ArrayAc
     /**
      * Sets data
      *
-     * @param \OpenAPI\Client\Model\GetMiscWeather200ResponseMinutelyPrecipDataInner[]|null $data 精确到2分钟的数据点
+     * @param \OpenAPI\Client\Model\GetMiscWeather200ResponseMinutelyPrecipDataInner[]|null $data 分钟级降水数据点，相邻点间隔见 granularity_minutes
      *
      * @return self
      */
@@ -327,6 +334,33 @@ class GetMiscWeather200ResponseMinutelyPrecip implements ModelInterface, ArrayAc
             throw new \InvalidArgumentException('non-nullable data cannot be null');
         }
         $this->container['data'] = $data;
+
+        return $this;
+    }
+
+    /**
+     * Gets granularity_minutes
+     *
+     * @return float|null
+     */
+    public function getGranularityMinutes()
+    {
+        return $this->container['granularity_minutes'];
+    }
+
+    /**
+     * Sets granularity_minutes
+     *
+     * @param float|null $granularity_minutes 相邻数据点的时间间隔（分钟）。国内城市为1-2分钟，国际城市通常为15分钟，部分欧洲城市为5分钟
+     *
+     * @return self
+     */
+    public function setGranularityMinutes($granularity_minutes)
+    {
+        if (is_null($granularity_minutes)) {
+            throw new \InvalidArgumentException('non-nullable granularity_minutes cannot be null');
+        }
+        $this->container['granularity_minutes'] = $granularity_minutes;
 
         return $this;
     }

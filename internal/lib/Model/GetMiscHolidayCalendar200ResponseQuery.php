@@ -64,6 +64,7 @@ class GetMiscHolidayCalendar200ResponseQuery implements ModelInterface, ArrayAcc
         'include_nearby' => 'bool',
         'month' => 'string',
         'nearby_limit' => 'int',
+        'region' => 'string',
         'timezone' => 'string',
         'year' => 'string'
     ];
@@ -82,6 +83,7 @@ class GetMiscHolidayCalendar200ResponseQuery implements ModelInterface, ArrayAcc
         'include_nearby' => null,
         'month' => null,
         'nearby_limit' => null,
+        'region' => null,
         'timezone' => null,
         'year' => null
     ];
@@ -98,6 +100,7 @@ class GetMiscHolidayCalendar200ResponseQuery implements ModelInterface, ArrayAcc
         'include_nearby' => false,
         'month' => false,
         'nearby_limit' => false,
+        'region' => false,
         'timezone' => false,
         'year' => false
     ];
@@ -194,6 +197,7 @@ class GetMiscHolidayCalendar200ResponseQuery implements ModelInterface, ArrayAcc
         'include_nearby' => 'include_nearby',
         'month' => 'month',
         'nearby_limit' => 'nearby_limit',
+        'region' => 'region',
         'timezone' => 'timezone',
         'year' => 'year'
     ];
@@ -210,6 +214,7 @@ class GetMiscHolidayCalendar200ResponseQuery implements ModelInterface, ArrayAcc
         'include_nearby' => 'setIncludeNearby',
         'month' => 'setMonth',
         'nearby_limit' => 'setNearbyLimit',
+        'region' => 'setRegion',
         'timezone' => 'setTimezone',
         'year' => 'setYear'
     ];
@@ -226,6 +231,7 @@ class GetMiscHolidayCalendar200ResponseQuery implements ModelInterface, ArrayAcc
         'include_nearby' => 'getIncludeNearby',
         'month' => 'getMonth',
         'nearby_limit' => 'getNearbyLimit',
+        'region' => 'getRegion',
         'timezone' => 'getTimezone',
         'year' => 'getYear'
     ];
@@ -293,6 +299,7 @@ class GetMiscHolidayCalendar200ResponseQuery implements ModelInterface, ArrayAcc
         $this->setIfExists('include_nearby', $data ?? [], null);
         $this->setIfExists('month', $data ?? [], null);
         $this->setIfExists('nearby_limit', $data ?? [], null);
+        $this->setIfExists('region', $data ?? [], null);
         $this->setIfExists('timezone', $data ?? [], null);
         $this->setIfExists('year', $data ?? [], null);
     }
@@ -497,6 +504,33 @@ class GetMiscHolidayCalendar200ResponseQuery implements ModelInterface, ArrayAcc
             throw new \InvalidArgumentException('non-nullable nearby_limit cannot be null');
         }
         $this->container['nearby_limit'] = $nearby_limit;
+
+        return $this;
+    }
+
+    /**
+     * Gets region
+     *
+     * @return string|null
+     */
+    public function getRegion()
+    {
+        return $this->container['region'];
+    }
+
+    /**
+     * Sets region
+     *
+     * @param string|null $region 节假日地区：CN（中国大陆）或 HK（香港）。
+     *
+     * @return self
+     */
+    public function setRegion($region)
+    {
+        if (is_null($region)) {
+            throw new \InvalidArgumentException('non-nullable region cannot be null');
+        }
+        $this->container['region'] = $region;
 
         return $this;
     }

@@ -8,6 +8,7 @@ All URIs are relative to https://uapis.cn, except if the operation defines anoth
 | ------------- | ------------- | ------------- |
 | [**getDictionaryAudio()**](DictionaryApi.md#getDictionaryAudio) | **GET** /dictionary/audio | 单词发音 |
 | [**getDictionaryLookup()**](DictionaryApi.md#getDictionaryLookup) | **GET** /dictionary/lookup | 单词查询 |
+| [**getDictionarySuggest()**](DictionaryApi.md#getDictionarySuggest) | **GET** /dictionary/suggest | 词典推荐语 |
 
 
 ## `getDictionaryAudio()`
@@ -71,7 +72,7 @@ No authorization required
 ## `getDictionaryLookup()`
 
 ```php
-getDictionaryLookup($word, $lang): \OpenAPI\Client\Model\GetDictionaryLookup200Response
+getDictionaryLookup($word, $lang, $engine): \OpenAPI\Client\Model\GetDictionaryLookup200Response
 ```
 
 单词查询
@@ -93,9 +94,10 @@ $apiInstance = new OpenAPI\Client\Api\DictionaryApi(
 );
 $word = present; // string | 要查询的英文单词，长度不超过 64 个字符。
 $lang = 'en'; // string | 目标语种。目前仅支持 en（默认）。
+$engine = 'engine_example'; // string | 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。
 
 try {
-    $result = $apiInstance->getDictionaryLookup($word, $lang);
+    $result = $apiInstance->getDictionaryLookup($word, $lang, $engine);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DictionaryApi->getDictionaryLookup: ', $e->getMessage(), PHP_EOL;
@@ -108,10 +110,69 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **word** | **string**| 要查询的英文单词，长度不超过 64 个字符。 | |
 | **lang** | **string**| 目标语种。目前仅支持 en（默认）。 | [optional] [default to &#39;en&#39;] |
+| **engine** | **string**| 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 | [optional] |
 
 ### Return type
 
 [**\OpenAPI\Client\Model\GetDictionaryLookup200Response**](../Model/GetDictionaryLookup200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getDictionarySuggest()`
+
+```php
+getDictionarySuggest($q, $limit): \OpenAPI\Client\Model\GetDictionarySuggest200Response
+```
+
+词典推荐语
+
+想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new OpenAPI\Client\Api\DictionaryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$q = pre; // string | 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。
+$limit = 10; // int | 最多返回多少条候选词。默认 10，最大 30。
+
+try {
+    $result = $apiInstance->getDictionarySuggest($q, $limit);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DictionaryApi->getDictionarySuggest: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **q** | **string**| 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 | |
+| **limit** | **int**| 最多返回多少条候选词。默认 10，最大 30。 | [optional] [default to 10] |
+
+### Return type
+
+[**\OpenAPI\Client\Model\GetDictionarySuggest200Response**](../Model/GetDictionarySuggest200Response.md)
 
 ### Authorization
 

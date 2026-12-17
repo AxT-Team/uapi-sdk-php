@@ -388,12 +388,12 @@ class TranslateApi
      * AI智能翻译
      *
      * @param  string $target_lang 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
-     * @param  \OpenAPI\Client\Model\PostAiTranslateRequest $post_ai_translate_request  (required)
+     * @param  \OpenAPI\Client\Model\PostAiTranslateRequest $post_ai_translate_request post_ai_translate_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postAiTranslate'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\PostAiTranslate200Response|\OpenAPI\Client\Model\PostAiTranslate400Response|\OpenAPI\Client\Model\PostAiTranslate401Response|\OpenAPI\Client\Model\PostAiTranslate429Response|\OpenAPI\Client\Model\PostAiTranslate500Response
+     * @return \OpenAPI\Client\Model\PostAiTranslate200Response|\OpenAPI\Client\Model\PostAiTranslate400Response|\OpenAPI\Client\Model\PostAiTranslate401Response|\OpenAPI\Client\Model\PostAiTranslate422Response|\OpenAPI\Client\Model\PostAiTranslate429Response|\OpenAPI\Client\Model\PostAiTranslate500Response
      */
     public function postAiTranslate($target_lang, $post_ai_translate_request, string $contentType = self::contentTypes['postAiTranslate'][0])
     {
@@ -407,12 +407,12 @@ class TranslateApi
      * AI智能翻译
      *
      * @param  string $target_lang 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
-     * @param  \OpenAPI\Client\Model\PostAiTranslateRequest $post_ai_translate_request  (required)
+     * @param  \OpenAPI\Client\Model\PostAiTranslateRequest $post_ai_translate_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postAiTranslate'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\PostAiTranslate200Response|\OpenAPI\Client\Model\PostAiTranslate400Response|\OpenAPI\Client\Model\PostAiTranslate401Response|\OpenAPI\Client\Model\PostAiTranslate429Response|\OpenAPI\Client\Model\PostAiTranslate500Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\PostAiTranslate200Response|\OpenAPI\Client\Model\PostAiTranslate400Response|\OpenAPI\Client\Model\PostAiTranslate401Response|\OpenAPI\Client\Model\PostAiTranslate422Response|\OpenAPI\Client\Model\PostAiTranslate429Response|\OpenAPI\Client\Model\PostAiTranslate500Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postAiTranslateWithHttpInfo($target_lang, $post_ai_translate_request, string $contentType = self::contentTypes['postAiTranslate'][0])
     {
@@ -457,6 +457,12 @@ class TranslateApi
                 case 401:
                     return $this->handleResponseWithDataType(
                         '\OpenAPI\Client\Model\PostAiTranslate401Response',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\PostAiTranslate422Response',
                         $request,
                         $response,
                     );
@@ -520,6 +526,14 @@ class TranslateApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostAiTranslate422Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -549,7 +563,7 @@ class TranslateApi
      * AI智能翻译
      *
      * @param  string $target_lang 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
-     * @param  \OpenAPI\Client\Model\PostAiTranslateRequest $post_ai_translate_request  (required)
+     * @param  \OpenAPI\Client\Model\PostAiTranslateRequest $post_ai_translate_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postAiTranslate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -571,7 +585,7 @@ class TranslateApi
      * AI智能翻译
      *
      * @param  string $target_lang 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
-     * @param  \OpenAPI\Client\Model\PostAiTranslateRequest $post_ai_translate_request  (required)
+     * @param  \OpenAPI\Client\Model\PostAiTranslateRequest $post_ai_translate_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postAiTranslate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -622,7 +636,7 @@ class TranslateApi
      * Create request for operation 'postAiTranslate'
      *
      * @param  string $target_lang 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
-     * @param  \OpenAPI\Client\Model\PostAiTranslateRequest $post_ai_translate_request  (required)
+     * @param  \OpenAPI\Client\Model\PostAiTranslateRequest $post_ai_translate_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postAiTranslate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -731,7 +745,7 @@ class TranslateApi
      *
      * 流式翻译（中英互译）
      *
-     * @param  \OpenAPI\Client\Model\PostTranslateStreamRequest $post_translate_stream_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTranslateStreamRequest $post_translate_stream_request post_translate_stream_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTranslateStream'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -749,7 +763,7 @@ class TranslateApi
      *
      * 流式翻译（中英互译）
      *
-     * @param  \OpenAPI\Client\Model\PostTranslateStreamRequest $post_translate_stream_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTranslateStreamRequest $post_translate_stream_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTranslateStream'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -862,7 +876,7 @@ class TranslateApi
      *
      * 流式翻译（中英互译）
      *
-     * @param  \OpenAPI\Client\Model\PostTranslateStreamRequest $post_translate_stream_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTranslateStreamRequest $post_translate_stream_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTranslateStream'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -883,7 +897,7 @@ class TranslateApi
      *
      * 流式翻译（中英互译）
      *
-     * @param  \OpenAPI\Client\Model\PostTranslateStreamRequest $post_translate_stream_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTranslateStreamRequest $post_translate_stream_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTranslateStream'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -933,7 +947,7 @@ class TranslateApi
     /**
      * Create request for operation 'postTranslateStream'
      *
-     * @param  \OpenAPI\Client\Model\PostTranslateStreamRequest $post_translate_stream_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTranslateStreamRequest $post_translate_stream_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTranslateStream'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1027,7 +1041,7 @@ class TranslateApi
      * 翻译
      *
      * @param  string $to_lang 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
-     * @param  \OpenAPI\Client\Model\PostTranslateTextRequest $post_translate_text_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTranslateTextRequest $post_translate_text_request post_translate_text_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTranslateText'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1046,7 +1060,7 @@ class TranslateApi
      * 翻译
      *
      * @param  string $to_lang 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
-     * @param  \OpenAPI\Client\Model\PostTranslateTextRequest $post_translate_text_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTranslateTextRequest $post_translate_text_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTranslateText'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1160,7 +1174,7 @@ class TranslateApi
      * 翻译
      *
      * @param  string $to_lang 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
-     * @param  \OpenAPI\Client\Model\PostTranslateTextRequest $post_translate_text_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTranslateTextRequest $post_translate_text_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTranslateText'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1182,7 +1196,7 @@ class TranslateApi
      * 翻译
      *
      * @param  string $to_lang 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
-     * @param  \OpenAPI\Client\Model\PostTranslateTextRequest $post_translate_text_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTranslateTextRequest $post_translate_text_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTranslateText'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1233,7 +1247,7 @@ class TranslateApi
      * Create request for operation 'postTranslateText'
      *
      * @param  string $to_lang 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 (required)
-     * @param  \OpenAPI\Client\Model\PostTranslateTextRequest $post_translate_text_request  (required)
+     * @param  \OpenAPI\Client\Model\PostTranslateTextRequest $post_translate_text_request (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postTranslateText'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

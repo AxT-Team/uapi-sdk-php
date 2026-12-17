@@ -89,7 +89,7 @@ $apiInstance = new OpenAPI\Client\Api\TranslateApi(
     new GuzzleHttp\Client()
 );
 $target_lang = zh; // string | 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。
-$post_ai_translate_request = new \OpenAPI\Client\Model\PostAiTranslateRequest(); // \OpenAPI\Client\Model\PostAiTranslateRequest | 
+$post_ai_translate_request = new \OpenAPI\Client\Model\PostAiTranslateRequest(); // \OpenAPI\Client\Model\PostAiTranslateRequest
 
 try {
     $result = $apiInstance->postAiTranslate($target_lang, $post_ai_translate_request);
@@ -146,7 +146,7 @@ $apiInstance = new OpenAPI\Client\Api\TranslateApi(
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
-$post_translate_stream_request = new \OpenAPI\Client\Model\PostTranslateStreamRequest(); // \OpenAPI\Client\Model\PostTranslateStreamRequest | 
+$post_translate_stream_request = new \OpenAPI\Client\Model\PostTranslateStreamRequest(); // \OpenAPI\Client\Model\PostTranslateStreamRequest
 
 try {
     $result = $apiInstance->postTranslateStream($post_translate_stream_request);
@@ -203,7 +203,7 @@ $apiInstance = new OpenAPI\Client\Api\TranslateApi(
     new GuzzleHttp\Client()
 );
 $to_lang = zh; // string | 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。
-$post_translate_text_request = new \OpenAPI\Client\Model\PostTranslateTextRequest(); // \OpenAPI\Client\Model\PostTranslateTextRequest | 
+$post_translate_text_request = new \OpenAPI\Client\Model\PostTranslateTextRequest(); // \OpenAPI\Client\Model\PostTranslateTextRequest
 
 try {
     $result = $apiInstance->postTranslateText($to_lang, $post_translate_text_request);

@@ -77,7 +77,22 @@ class PoemApi
         'getSaying' => [
             'application/json',
         ],
+        'getSayingDaily' => [
+            'application/json',
+        ],
+        'getSayingList' => [
+            'application/json',
+        ],
+        'getSayingMoment' => [
+            'application/json',
+        ],
         'getSayingRandom' => [
+            'application/json',
+        ],
+        'getSayingRecommend' => [
+            'application/json',
+        ],
+        'postSayingMatch' => [
             'application/json',
         ],
     ];
@@ -333,6 +348,855 @@ class PoemApi
         $httpBody = '';
         $multipart = false;
 
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getSayingDaily
+     *
+     * 每日一言
+     *
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingDaily'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\GetSayingDaily200Response
+     */
+    public function getSayingDaily($source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingDaily'][0])
+    {
+        list($response) = $this->getSayingDailyWithHttpInfo($source, $category, $tag, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getSayingDailyWithHttpInfo
+     *
+     * 每日一言
+     *
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingDaily'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\GetSayingDaily200Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getSayingDailyWithHttpInfo($source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingDaily'][0])
+    {
+        $request = $this->getSayingDailyRequest($source, $category, $tag, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\GetSayingDaily200Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\OpenAPI\Client\Model\GetSayingDaily200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\GetSayingDaily200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getSayingDailyAsync
+     *
+     * 每日一言
+     *
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingDaily'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getSayingDailyAsync($source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingDaily'][0])
+    {
+        return $this->getSayingDailyAsyncWithHttpInfo($source, $category, $tag, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getSayingDailyAsyncWithHttpInfo
+     *
+     * 每日一言
+     *
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingDaily'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getSayingDailyAsyncWithHttpInfo($source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingDaily'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\GetSayingDaily200Response';
+        $request = $this->getSayingDailyRequest($source, $category, $tag, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getSayingDaily'
+     *
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingDaily'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getSayingDailyRequest($source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingDaily'][0])
+    {
+
+
+
+
+
+        $resourcePath = '/saying/daily';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $source,
+            'source', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $category,
+            'category', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $tag,
+            'tag', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getSayingList
+     *
+     * 一言语料库目录
+     *
+     * @param  string|null $source 按语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingList'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\GetSayingList200Response
+     */
+    public function getSayingList($source = null, string $contentType = self::contentTypes['getSayingList'][0])
+    {
+        list($response) = $this->getSayingListWithHttpInfo($source, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getSayingListWithHttpInfo
+     *
+     * 一言语料库目录
+     *
+     * @param  string|null $source 按语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingList'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\GetSayingList200Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getSayingListWithHttpInfo($source = null, string $contentType = self::contentTypes['getSayingList'][0])
+    {
+        $request = $this->getSayingListRequest($source, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\GetSayingList200Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\OpenAPI\Client\Model\GetSayingList200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\GetSayingList200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getSayingListAsync
+     *
+     * 一言语料库目录
+     *
+     * @param  string|null $source 按语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getSayingListAsync($source = null, string $contentType = self::contentTypes['getSayingList'][0])
+    {
+        return $this->getSayingListAsyncWithHttpInfo($source, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getSayingListAsyncWithHttpInfo
+     *
+     * 一言语料库目录
+     *
+     * @param  string|null $source 按语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getSayingListAsyncWithHttpInfo($source = null, string $contentType = self::contentTypes['getSayingList'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\GetSayingList200Response';
+        $request = $this->getSayingListRequest($source, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getSayingList'
+     *
+     * @param  string|null $source 按语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getSayingListRequest($source = null, string $contentType = self::contentTypes['getSayingList'][0])
+    {
+
+
+
+        $resourcePath = '/saying/list';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $source,
+            'source', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getSayingMoment
+     *
+     * 按当前时段推荐一言
+     *
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingMoment'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\GetSayingMoment200Response
+     */
+    public function getSayingMoment($source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingMoment'][0])
+    {
+        list($response) = $this->getSayingMomentWithHttpInfo($source, $category, $tag, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getSayingMomentWithHttpInfo
+     *
+     * 按当前时段推荐一言
+     *
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingMoment'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\GetSayingMoment200Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getSayingMomentWithHttpInfo($source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingMoment'][0])
+    {
+        $request = $this->getSayingMomentRequest($source, $category, $tag, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\GetSayingMoment200Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\OpenAPI\Client\Model\GetSayingMoment200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\GetSayingMoment200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getSayingMomentAsync
+     *
+     * 按当前时段推荐一言
+     *
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingMoment'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getSayingMomentAsync($source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingMoment'][0])
+    {
+        return $this->getSayingMomentAsyncWithHttpInfo($source, $category, $tag, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getSayingMomentAsyncWithHttpInfo
+     *
+     * 按当前时段推荐一言
+     *
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingMoment'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getSayingMomentAsyncWithHttpInfo($source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingMoment'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\GetSayingMoment200Response';
+        $request = $this->getSayingMomentRequest($source, $category, $tag, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getSayingMoment'
+     *
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingMoment'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getSayingMomentRequest($source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingMoment'][0])
+    {
+
+
+
+
+
+        $resourcePath = '/saying/moment';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $source,
+            'source', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $category,
+            'category', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $tag,
+            'tag', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
 
@@ -735,6 +1599,581 @@ class PoemApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getSayingRecommend
+     *
+     * 按场景推荐一言
+     *
+     * @param  string|null $scene 推荐场景标识。 (optional)
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingRecommend'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\GetSayingRecommend200Response
+     */
+    public function getSayingRecommend($scene = null, $source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingRecommend'][0])
+    {
+        list($response) = $this->getSayingRecommendWithHttpInfo($scene, $source, $category, $tag, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getSayingRecommendWithHttpInfo
+     *
+     * 按场景推荐一言
+     *
+     * @param  string|null $scene 推荐场景标识。 (optional)
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingRecommend'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\GetSayingRecommend200Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getSayingRecommendWithHttpInfo($scene = null, $source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingRecommend'][0])
+    {
+        $request = $this->getSayingRecommendRequest($scene, $source, $category, $tag, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\GetSayingRecommend200Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\OpenAPI\Client\Model\GetSayingRecommend200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\GetSayingRecommend200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getSayingRecommendAsync
+     *
+     * 按场景推荐一言
+     *
+     * @param  string|null $scene 推荐场景标识。 (optional)
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingRecommend'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getSayingRecommendAsync($scene = null, $source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingRecommend'][0])
+    {
+        return $this->getSayingRecommendAsyncWithHttpInfo($scene, $source, $category, $tag, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getSayingRecommendAsyncWithHttpInfo
+     *
+     * 按场景推荐一言
+     *
+     * @param  string|null $scene 推荐场景标识。 (optional)
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingRecommend'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getSayingRecommendAsyncWithHttpInfo($scene = null, $source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingRecommend'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\GetSayingRecommend200Response';
+        $request = $this->getSayingRecommendRequest($scene, $source, $category, $tag, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getSayingRecommend'
+     *
+     * @param  string|null $scene 推荐场景标识。 (optional)
+     * @param  string|null $source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param  string|null $tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSayingRecommend'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getSayingRecommendRequest($scene = null, $source = null, $category = null, $tag = null, string $contentType = self::contentTypes['getSayingRecommend'][0])
+    {
+
+
+
+
+
+
+        $resourcePath = '/saying/recommend';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $scene,
+            'scene', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $source,
+            'source', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $category,
+            'category', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $tag,
+            'tag', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation postSayingMatch
+     *
+     * 按文本关键词匹配一言
+     *
+     * @param  \OpenAPI\Client\Model\PostSayingMatchRequest $post_saying_match_request post_saying_match_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSayingMatch'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\PostSayingMatch200Response
+     */
+    public function postSayingMatch($post_saying_match_request, string $contentType = self::contentTypes['postSayingMatch'][0])
+    {
+        list($response) = $this->postSayingMatchWithHttpInfo($post_saying_match_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation postSayingMatchWithHttpInfo
+     *
+     * 按文本关键词匹配一言
+     *
+     * @param  \OpenAPI\Client\Model\PostSayingMatchRequest $post_saying_match_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSayingMatch'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\PostSayingMatch200Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function postSayingMatchWithHttpInfo($post_saying_match_request, string $contentType = self::contentTypes['postSayingMatch'][0])
+    {
+        $request = $this->postSayingMatchRequest($post_saying_match_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\PostSayingMatch200Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\OpenAPI\Client\Model\PostSayingMatch200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\PostSayingMatch200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation postSayingMatchAsync
+     *
+     * 按文本关键词匹配一言
+     *
+     * @param  \OpenAPI\Client\Model\PostSayingMatchRequest $post_saying_match_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSayingMatch'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postSayingMatchAsync($post_saying_match_request, string $contentType = self::contentTypes['postSayingMatch'][0])
+    {
+        return $this->postSayingMatchAsyncWithHttpInfo($post_saying_match_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation postSayingMatchAsyncWithHttpInfo
+     *
+     * 按文本关键词匹配一言
+     *
+     * @param  \OpenAPI\Client\Model\PostSayingMatchRequest $post_saying_match_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSayingMatch'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postSayingMatchAsyncWithHttpInfo($post_saying_match_request, string $contentType = self::contentTypes['postSayingMatch'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\PostSayingMatch200Response';
+        $request = $this->postSayingMatchRequest($post_saying_match_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'postSayingMatch'
+     *
+     * @param  \OpenAPI\Client\Model\PostSayingMatchRequest $post_saying_match_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postSayingMatch'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function postSayingMatchRequest($post_saying_match_request, string $contentType = self::contentTypes['postSayingMatch'][0])
+    {
+
+        // verify the required parameter 'post_saying_match_request' is set
+        if ($post_saying_match_request === null || (is_array($post_saying_match_request) && count($post_saying_match_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $post_saying_match_request when calling postSayingMatch'
+            );
+        }
+
+
+        $resourcePath = '/saying/match';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($post_saying_match_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($post_saying_match_request));
+            } else {
+                $httpBody = $post_saying_match_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

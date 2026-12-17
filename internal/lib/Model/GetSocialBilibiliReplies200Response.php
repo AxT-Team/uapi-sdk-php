@@ -57,16 +57,16 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $openAPITypes = [
-        'config' => 'object',
-        'control' => 'object',
-        'cursor' => 'object',
-        'folder' => 'object',
+        'config' => 'mixed',
+        'control' => 'mixed',
+        'cursor' => 'mixed',
+        'folder' => 'mixed',
         'hots' => 'object[]',
-        'notice' => 'object',
+        'notice' => 'mixed',
         'page' => '\OpenAPI\Client\Model\GetSocialBilibiliReplies200ResponsePage',
         'replies' => '\OpenAPI\Client\Model\GetSocialBilibiliReplies200ResponseRepliesInner[]',
-        'top' => 'object',
-        'upper' => 'object',
+        'top' => 'mixed',
+        'upper' => 'mixed',
         'vote' => 'float'
     ];
 
@@ -101,7 +101,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
         'control' => true,
         'cursor' => true,
         'folder' => true,
-        'hots' => true,
+        'hots' => false,
         'notice' => true,
         'page' => false,
         'replies' => false,
@@ -362,7 +362,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     /**
      * Gets config
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getConfig()
     {
@@ -372,7 +372,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     /**
      * Sets config
      *
-     * @param object|null $config 评论区配置。不同视频或不同权限下可能为 null。
+     * @param mixed|null $config 评论区配置。不同视频或不同权限下可能为 null。
      *
      * @return self
      */
@@ -396,7 +396,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     /**
      * Gets control
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getControl()
     {
@@ -406,7 +406,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     /**
      * Sets control
      *
-     * @param object|null $control 评论区控制信息。没有数据时为 null。
+     * @param mixed|null $control 评论区控制信息。没有数据时为 null。
      *
      * @return self
      */
@@ -430,7 +430,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     /**
      * Gets cursor
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getCursor()
     {
@@ -440,7 +440,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     /**
      * Sets cursor
      *
-     * @param object|null $cursor 游标翻页信息。部分场景下为 null。
+     * @param mixed|null $cursor 游标翻页信息。部分场景下为 null。
      *
      * @return self
      */
@@ -464,7 +464,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     /**
      * Gets folder
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getFolder()
     {
@@ -474,7 +474,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     /**
      * Sets folder
      *
-     * @param object|null $folder 评论折叠相关信息。没有数据时为 null。
+     * @param mixed|null $folder 评论折叠相关信息。没有数据时为 null。
      *
      * @return self
      */
@@ -515,14 +515,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     public function setHots($hots)
     {
         if (is_null($hots)) {
-            array_push($this->openAPINullablesSetToNull, 'hots');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('hots', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable hots cannot be null');
         }
         $this->container['hots'] = $hots;
 
@@ -532,7 +525,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     /**
      * Gets notice
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getNotice()
     {
@@ -542,7 +535,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     /**
      * Sets notice
      *
-     * @param object|null $notice 评论区公告信息。没有公告时为 null。
+     * @param mixed|null $notice 评论区公告信息。没有公告时为 null。
      *
      * @return self
      */
@@ -620,7 +613,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     /**
      * Gets top
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getTop()
     {
@@ -630,7 +623,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     /**
      * Sets top
      *
-     * @param object|null $top 置顶评论信息。没有置顶评论时为 null。
+     * @param mixed|null $top 置顶评论信息。没有置顶评论时为 null。
      *
      * @return self
      */
@@ -654,7 +647,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     /**
      * Gets upper
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getUpper()
     {
@@ -664,7 +657,7 @@ class GetSocialBilibiliReplies200Response implements ModelInterface, ArrayAccess
     /**
      * Sets upper
      *
-     * @param object|null $upper UP 主相关信息。无数据时为 null。
+     * @param mixed|null $upper UP 主相关信息。无数据时为 null。
      *
      * @return self
      */

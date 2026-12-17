@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **author** | **string** | 作者或说话者。 | [optional]
-**authorinfo** | [**\OpenAPI\Client\Model\RandomAuthorinfo**](RandomAuthorinfo.md) |  | [optional]
+**authorinfo** | [**\OpenAPI\Client\Model\GetSayingRandom200ResponseOneOfAuthorinfo**](GetSayingRandom200ResponseOneOfAuthorinfo.md) |  | [optional]
 **category** | **string** | 语录分类。 | [optional]
 **content** | **string** | 语录正文。 | [optional]
 **content_length** | **int** | 正文字数。 | [optional]
@@ -16,9 +16,9 @@ Name | Type | Description | Notes
 **uuid** | **string** | 语录唯一标识。 | [optional]
 **current_time** | **string** | 仅 moment 模式返回，服务器当前时间，ISO 8601 格式。 | [optional]
 **date** | **string** | 仅 daily 模式返回，对应日期，格式 YYYY-MM-DD。 | [optional]
-**item** | [**\OpenAPI\Client\Model\DailyRecommendMomentItem**](DailyRecommendMomentItem.md) |  | [optional]
+**item** | [**\OpenAPI\Client\Model\GetSayingRandom200ResponseOneOf1Item**](GetSayingRandom200ResponseOneOf1Item.md) |  | [optional]
 **mode** | **string** | 当前运行模式。 | [optional]
-**scene** | [**\OpenAPI\Client\Model\DailyRecommendMomentScene**](DailyRecommendMomentScene.md) |  | [optional]
+**scene** | [**\OpenAPI\Client\Model\GetSayingRandom200ResponseOneOf1Scene**](GetSayingRandom200ResponseOneOf1Scene.md) |  | [optional]
 **seed** | **string** | 当次结果的确定性种子。 | [optional]
 **time_segment** | **string** | 仅 moment 模式返回，命中的时段标识。 | [optional]
 

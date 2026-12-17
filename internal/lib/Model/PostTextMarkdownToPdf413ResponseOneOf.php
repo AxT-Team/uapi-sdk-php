@@ -35,6 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * PostTextMarkdownToPdf413ResponseOneOf Class Doc Comment
  *
  * @category Class
+ * @description Markdown 文本过大
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

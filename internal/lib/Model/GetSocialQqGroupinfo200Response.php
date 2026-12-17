@@ -68,6 +68,7 @@ class GetSocialQqGroupinfo200Response implements ModelInterface, ArrayAccess, \J
         'group_id' => 'string',
         'group_memo' => 'string',
         'group_name' => 'string',
+        'join_qrcode' => 'string',
         'join_url' => 'string',
         'last_updated' => 'string',
         'max_member_count' => 'int',
@@ -96,6 +97,7 @@ class GetSocialQqGroupinfo200Response implements ModelInterface, ArrayAccess, \J
         'group_id' => null,
         'group_memo' => null,
         'group_name' => null,
+        'join_qrcode' => null,
         'join_url' => null,
         'last_updated' => null,
         'max_member_count' => null,
@@ -122,6 +124,7 @@ class GetSocialQqGroupinfo200Response implements ModelInterface, ArrayAccess, \J
         'group_id' => false,
         'group_memo' => false,
         'group_name' => false,
+        'join_qrcode' => false,
         'join_url' => false,
         'last_updated' => false,
         'max_member_count' => false,
@@ -228,6 +231,7 @@ class GetSocialQqGroupinfo200Response implements ModelInterface, ArrayAccess, \J
         'group_id' => 'group_id',
         'group_memo' => 'group_memo',
         'group_name' => 'group_name',
+        'join_qrcode' => 'join_qrcode',
         'join_url' => 'join_url',
         'last_updated' => 'last_updated',
         'max_member_count' => 'max_member_count',
@@ -254,6 +258,7 @@ class GetSocialQqGroupinfo200Response implements ModelInterface, ArrayAccess, \J
         'group_id' => 'setGroupId',
         'group_memo' => 'setGroupMemo',
         'group_name' => 'setGroupName',
+        'join_qrcode' => 'setJoinQrcode',
         'join_url' => 'setJoinUrl',
         'last_updated' => 'setLastUpdated',
         'max_member_count' => 'setMaxMemberCount',
@@ -280,6 +285,7 @@ class GetSocialQqGroupinfo200Response implements ModelInterface, ArrayAccess, \J
         'group_id' => 'getGroupId',
         'group_memo' => 'getGroupMemo',
         'group_name' => 'getGroupName',
+        'join_qrcode' => 'getJoinQrcode',
         'join_url' => 'getJoinUrl',
         'last_updated' => 'getLastUpdated',
         'max_member_count' => 'getMaxMemberCount',
@@ -357,6 +363,7 @@ class GetSocialQqGroupinfo200Response implements ModelInterface, ArrayAccess, \J
         $this->setIfExists('group_id', $data ?? [], null);
         $this->setIfExists('group_memo', $data ?? [], null);
         $this->setIfExists('group_name', $data ?? [], null);
+        $this->setIfExists('join_qrcode', $data ?? [], null);
         $this->setIfExists('join_url', $data ?? [], null);
         $this->setIfExists('last_updated', $data ?? [], null);
         $this->setIfExists('max_member_count', $data ?? [], null);
@@ -706,6 +713,33 @@ class GetSocialQqGroupinfo200Response implements ModelInterface, ArrayAccess, \J
     }
 
     /**
+     * Gets join_qrcode
+     *
+     * @return string|null
+     */
+    public function getJoinQrcode()
+    {
+        return $this->container['join_qrcode'];
+    }
+
+    /**
+     * Sets join_qrcode
+     *
+     * @param string|null $join_qrcode 加群二维码图片 URL（内容同 `join_url`）
+     *
+     * @return self
+     */
+    public function setJoinQrcode($join_qrcode)
+    {
+        if (is_null($join_qrcode)) {
+            throw new \InvalidArgumentException('non-nullable join_qrcode cannot be null');
+        }
+        $this->container['join_qrcode'] = $join_qrcode;
+
+        return $this;
+    }
+
+    /**
      * Gets join_url
      *
      * @return string|null
@@ -718,7 +752,7 @@ class GetSocialQqGroupinfo200Response implements ModelInterface, ArrayAccess, \J
     /**
      * Sets join_url
      *
-     * @param string|null $join_url 加群链接（QR码URL）
+     * @param string|null $join_url 加群链接
      *
      * @return self
      */

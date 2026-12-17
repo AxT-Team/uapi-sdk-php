@@ -7,7 +7,12 @@ All URIs are relative to https://uapis.cn, except if the operation defines anoth
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**getSaying()**](PoemApi.md#getSaying) | **GET** /saying | 一言 |
+| [**getSayingDaily()**](PoemApi.md#getSayingDaily) | **GET** /saying/daily | 每日一言 |
+| [**getSayingList()**](PoemApi.md#getSayingList) | **GET** /saying/list | 一言语料库目录 |
+| [**getSayingMoment()**](PoemApi.md#getSayingMoment) | **GET** /saying/moment | 按当前时段推荐一言 |
 | [**getSayingRandom()**](PoemApi.md#getSayingRandom) | **GET** /saying/random | 一言（随机/每日/场景/此刻） |
+| [**getSayingRecommend()**](PoemApi.md#getSayingRecommend) | **GET** /saying/recommend | 按场景推荐一言 |
+| [**postSayingMatch()**](PoemApi.md#postSayingMatch) | **POST** /saying/match | 按文本关键词匹配一言 |
 
 
 ## `getSaying()`
@@ -49,6 +54,182 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**\OpenAPI\Client\Model\GetSaying200Response**](../Model/GetSaying200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getSayingDaily()`
+
+```php
+getSayingDaily($source, $category, $tag): \OpenAPI\Client\Model\GetSayingDaily200Response
+```
+
+每日一言
+
+返回与当前日期及调用凭证绑定的确定性每日语料。
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new OpenAPI\Client\Api\PoemApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$source = 'source_example'; // string | 语料库来源过滤，支持逗号分隔多个值。
+$category = 'category_example'; // string | 语料分类过滤，支持逗号分隔多个值。
+$tag = 'tag_example'; // string | 语料标签过滤，支持逗号分隔多个值。
+
+try {
+    $result = $apiInstance->getSayingDaily($source, $category, $tag);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PoemApi->getSayingDaily: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **source** | **string**| 语料库来源过滤，支持逗号分隔多个值。 | [optional] |
+| **category** | **string**| 语料分类过滤，支持逗号分隔多个值。 | [optional] |
+| **tag** | **string**| 语料标签过滤，支持逗号分隔多个值。 | [optional] |
+
+### Return type
+
+[**\OpenAPI\Client\Model\GetSayingDaily200Response**](../Model/GetSayingDaily200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getSayingList()`
+
+```php
+getSayingList($source): \OpenAPI\Client\Model\GetSayingList200Response
+```
+
+一言语料库目录
+
+返回可用的语料库、分类与标签目录。
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new OpenAPI\Client\Api\PoemApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$source = 'source_example'; // string | 按语料库来源过滤，支持逗号分隔多个值。
+
+try {
+    $result = $apiInstance->getSayingList($source);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PoemApi->getSayingList: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **source** | **string**| 按语料库来源过滤，支持逗号分隔多个值。 | [optional] |
+
+### Return type
+
+[**\OpenAPI\Client\Model\GetSayingList200Response**](../Model/GetSayingList200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getSayingMoment()`
+
+```php
+getSayingMoment($source, $category, $tag): \OpenAPI\Client\Model\GetSayingMoment200Response
+```
+
+按当前时段推荐一言
+
+根据当前时间段自动推荐贴合心境的语料。
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new OpenAPI\Client\Api\PoemApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$source = 'source_example'; // string | 语料库来源过滤，支持逗号分隔多个值。
+$category = 'category_example'; // string | 语料分类过滤，支持逗号分隔多个值。
+$tag = 'tag_example'; // string | 语料标签过滤，支持逗号分隔多个值。
+
+try {
+    $result = $apiInstance->getSayingMoment($source, $category, $tag);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PoemApi->getSayingMoment: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **source** | **string**| 语料库来源过滤，支持逗号分隔多个值。 | [optional] |
+| **category** | **string**| 语料分类过滤，支持逗号分隔多个值。 | [optional] |
+| **tag** | **string**| 语料标签过滤，支持逗号分隔多个值。 | [optional] |
+
+### Return type
+
+[**\OpenAPI\Client\Model\GetSayingMoment200Response**](../Model/GetSayingMoment200Response.md)
 
 ### Authorization
 
@@ -121,6 +302,124 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getSayingRecommend()`
+
+```php
+getSayingRecommend($scene, $source, $category, $tag): \OpenAPI\Client\Model\GetSayingRecommend200Response
+```
+
+按场景推荐一言
+
+根据传入的场景参数（scene）推荐匹配的语料。
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new OpenAPI\Client\Api\PoemApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$scene = 'scene_example'; // string | 推荐场景标识。
+$source = 'source_example'; // string | 语料库来源过滤，支持逗号分隔多个值。
+$category = 'category_example'; // string | 语料分类过滤，支持逗号分隔多个值。
+$tag = 'tag_example'; // string | 语料标签过滤，支持逗号分隔多个值。
+
+try {
+    $result = $apiInstance->getSayingRecommend($scene, $source, $category, $tag);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PoemApi->getSayingRecommend: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **scene** | **string**| 推荐场景标识。 | [optional] |
+| **source** | **string**| 语料库来源过滤，支持逗号分隔多个值。 | [optional] |
+| **category** | **string**| 语料分类过滤，支持逗号分隔多个值。 | [optional] |
+| **tag** | **string**| 语料标签过滤，支持逗号分隔多个值。 | [optional] |
+
+### Return type
+
+[**\OpenAPI\Client\Model\GetSayingRecommend200Response**](../Model/GetSayingRecommend200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `postSayingMatch()`
+
+```php
+postSayingMatch($post_saying_match_request): \OpenAPI\Client\Model\PostSayingMatch200Response
+```
+
+按文本关键词匹配一言
+
+按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new OpenAPI\Client\Api\PoemApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$post_saying_match_request = new \OpenAPI\Client\Model\PostSayingMatchRequest(); // \OpenAPI\Client\Model\PostSayingMatchRequest
+
+try {
+    $result = $apiInstance->postSayingMatch($post_saying_match_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PoemApi->postSayingMatch: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **post_saying_match_request** | [**\OpenAPI\Client\Model\PostSayingMatchRequest**](../Model/PostSayingMatchRequest.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\PostSayingMatch200Response**](../Model/PostSayingMatch200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

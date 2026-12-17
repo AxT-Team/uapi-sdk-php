@@ -35,6 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * PostTextMarkdownToPdf503ResponseOneOf Class Doc Comment
  *
  * @category Class
+ * @description 服务未就绪
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

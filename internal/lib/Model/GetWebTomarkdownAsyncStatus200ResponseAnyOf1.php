@@ -35,6 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * GetWebTomarkdownAsyncStatus200ResponseAnyOf1 Class Doc Comment
  *
  * @category Class
+ * @description 任务处理中
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

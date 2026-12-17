@@ -74,7 +74,7 @@ class GetSocialQqUserinfo200Response implements ModelInterface, ArrayAccess, \Js
         'privilege_icons' => '\OpenAPI\Client\Model\GetSocialQqUserinfo200ResponsePrivilegeIcons',
         'qid' => 'string',
         'qq' => 'string',
-        'qq_level' => 'int',
+        'qq_level' => 'mixed',
         'reg_time' => 'string',
         'sex' => 'string',
         'video_vip_level' => 'int',
@@ -919,7 +919,7 @@ class GetSocialQqUserinfo200Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets qq_level
      *
-     * @return int|null
+     * @return mixed|null
      */
     public function getQqLevel()
     {
@@ -929,7 +929,7 @@ class GetSocialQqUserinfo200Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets qq_level
      *
-     * @param int|null $qq_level QQ等级。用户隐藏时返回 null
+     * @param mixed|null $qq_level QQ等级。用户隐藏时返回 null
      *
      * @return self
      */
@@ -963,7 +963,7 @@ class GetSocialQqUserinfo200Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets reg_time
      *
-     * @param string|null $reg_time 注册时间（ISO 8601格式）
+     * @param string|null $reg_time QQ 注册时间（ISO 8601 格式）
      *
      * @return self
      */
@@ -1017,7 +1017,7 @@ class GetSocialQqUserinfo200Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets video_vip_level
      *
-     * @param int|null $video_vip_level 腾讯影视会员等级（可选）
+     * @param int|null $video_vip_level 腾讯影视会员等级（可选）。不需要额外传参；当上游未返回或等级为 0 时，该字段会省略
      *
      * @return self
      */

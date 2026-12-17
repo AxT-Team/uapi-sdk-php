@@ -100,7 +100,7 @@ $apiInstance = new OpenAPI\Client\Api\TextApi(
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
-$post_text_aes_decrypt_request = new \OpenAPI\Client\Model\PostTextAesDecryptRequest(); // \OpenAPI\Client\Model\PostTextAesDecryptRequest | 
+$post_text_aes_decrypt_request = new \OpenAPI\Client\Model\PostTextAesDecryptRequest(); // \OpenAPI\Client\Model\PostTextAesDecryptRequest
 
 try {
     $result = $apiInstance->postTextAesDecrypt($post_text_aes_decrypt_request);
@@ -156,7 +156,7 @@ $apiInstance = new OpenAPI\Client\Api\TextApi(
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
-$post_text_aes_decrypt_advanced_request = new \OpenAPI\Client\Model\PostTextAesDecryptAdvancedRequest(); // \OpenAPI\Client\Model\PostTextAesDecryptAdvancedRequest | 
+$post_text_aes_decrypt_advanced_request = new \OpenAPI\Client\Model\PostTextAesDecryptAdvancedRequest(); // \OpenAPI\Client\Model\PostTextAesDecryptAdvancedRequest
 
 try {
     $result = $apiInstance->postTextAesDecryptAdvanced($post_text_aes_decrypt_advanced_request);
@@ -212,7 +212,7 @@ $apiInstance = new OpenAPI\Client\Api\TextApi(
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
-$post_text_aes_encrypt_request = new \OpenAPI\Client\Model\PostTextAesEncryptRequest(); // \OpenAPI\Client\Model\PostTextAesEncryptRequest | 
+$post_text_aes_encrypt_request = new \OpenAPI\Client\Model\PostTextAesEncryptRequest(); // \OpenAPI\Client\Model\PostTextAesEncryptRequest
 
 try {
     $result = $apiInstance->postTextAesEncrypt($post_text_aes_encrypt_request);
@@ -268,7 +268,7 @@ $apiInstance = new OpenAPI\Client\Api\TextApi(
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
-$post_text_aes_encrypt_advanced_request = new \OpenAPI\Client\Model\PostTextAesEncryptAdvancedRequest(); // \OpenAPI\Client\Model\PostTextAesEncryptAdvancedRequest | 
+$post_text_aes_encrypt_advanced_request = new \OpenAPI\Client\Model\PostTextAesEncryptAdvancedRequest(); // \OpenAPI\Client\Model\PostTextAesEncryptAdvancedRequest
 
 try {
     $result = $apiInstance->postTextAesEncryptAdvanced($post_text_aes_encrypt_advanced_request);
@@ -324,7 +324,7 @@ $apiInstance = new OpenAPI\Client\Api\TextApi(
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
-$post_text_analyze_request = new \OpenAPI\Client\Model\PostTextAnalyzeRequest(); // \OpenAPI\Client\Model\PostTextAnalyzeRequest | 
+$post_text_analyze_request = new \OpenAPI\Client\Model\PostTextAnalyzeRequest(); // \OpenAPI\Client\Model\PostTextAnalyzeRequest
 
 try {
     $result = $apiInstance->postTextAnalyze($post_text_analyze_request);
@@ -380,7 +380,7 @@ $apiInstance = new OpenAPI\Client\Api\TextApi(
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
-$post_text_base64_decode_request = new \OpenAPI\Client\Model\PostTextBase64DecodeRequest(); // \OpenAPI\Client\Model\PostTextBase64DecodeRequest | 
+$post_text_base64_decode_request = new \OpenAPI\Client\Model\PostTextBase64DecodeRequest(); // \OpenAPI\Client\Model\PostTextBase64DecodeRequest
 
 try {
     $result = $apiInstance->postTextBase64Decode($post_text_base64_decode_request);
@@ -436,7 +436,7 @@ $apiInstance = new OpenAPI\Client\Api\TextApi(
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
-$post_text_base64_encode_request = new \OpenAPI\Client\Model\PostTextBase64EncodeRequest(); // \OpenAPI\Client\Model\PostTextBase64EncodeRequest | 
+$post_text_base64_encode_request = new \OpenAPI\Client\Model\PostTextBase64EncodeRequest(); // \OpenAPI\Client\Model\PostTextBase64EncodeRequest
 
 try {
     $result = $apiInstance->postTextBase64Encode($post_text_base64_encode_request);
@@ -492,7 +492,7 @@ $apiInstance = new OpenAPI\Client\Api\TextApi(
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
-$post_text_convert_request = new \OpenAPI\Client\Model\PostTextConvertRequest(); // \OpenAPI\Client\Model\PostTextConvertRequest | 
+$post_text_convert_request = new \OpenAPI\Client\Model\PostTextConvertRequest(); // \OpenAPI\Client\Model\PostTextConvertRequest
 
 try {
     $result = $apiInstance->postTextConvert($post_text_convert_request);
@@ -716,7 +716,7 @@ $apiInstance = new OpenAPI\Client\Api\TextApi(
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
-$post_text_md5_verify_request = new \OpenAPI\Client\Model\PostTextMd5VerifyRequest(); // \OpenAPI\Client\Model\PostTextMd5VerifyRequest | 
+$post_text_md5_verify_request = new \OpenAPI\Client\Model\PostTextMd5VerifyRequest(); // \OpenAPI\Client\Model\PostTextMd5VerifyRequest
 
 try {
     $result = $apiInstance->postTextMd5Verify($post_text_md5_verify_request);

@@ -35,6 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * GetMiscHotboard200ResponseOneOf Class Doc Comment
  *
  * @category Class
+ * @description 默认模式 / 时光机模式
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -404,7 +405,7 @@ class GetMiscHotboard200ResponseOneOf implements ModelInterface, ArrayAccess, \J
     /**
      * Sets update_time
      *
-     * @param string|null $update_time 热榜更新时间。时光机模式下对应返回快照的更新时间。
+     * @param string|null $update_time 热榜更新时间，UTC 时间（ISO 8601 格式，以 Z 结尾）。时光机模式下对应返回快照的更新时间。
      *
      * @return self
      */

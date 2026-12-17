@@ -35,6 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * PostImageOcr400ResponseOneOf Class Doc Comment
  *
  * @category Class
+ * @description 缺少图片来源
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

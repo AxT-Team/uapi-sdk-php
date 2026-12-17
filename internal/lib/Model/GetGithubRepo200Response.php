@@ -124,7 +124,7 @@ class GetGithubRepo200Response implements ModelInterface, ArrayAccess, \JsonSeri
       */
     protected static array $openAPINullables = [
         'archived' => false,
-        'collaborators' => true,
+        'collaborators' => false,
         'created_at' => false,
         'default_branch' => false,
         'default_branch_sha' => false,
@@ -136,7 +136,7 @@ class GetGithubRepo200Response implements ModelInterface, ArrayAccess, \JsonSeri
         'homepage' => false,
         'language' => false,
         'languages' => false,
-        'latest_release' => true,
+        'latest_release' => false,
         'license' => false,
         'maintainers' => false,
         'open_issues' => false,
@@ -497,14 +497,7 @@ class GetGithubRepo200Response implements ModelInterface, ArrayAccess, \JsonSeri
     public function setCollaborators($collaborators)
     {
         if (is_null($collaborators)) {
-            array_push($this->openAPINullablesSetToNull, 'collaborators');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('collaborators', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable collaborators cannot be null');
         }
         $this->container['collaborators'] = $collaborators;
 
@@ -828,14 +821,7 @@ class GetGithubRepo200Response implements ModelInterface, ArrayAccess, \JsonSeri
     public function setLatestRelease($latest_release)
     {
         if (is_null($latest_release)) {
-            array_push($this->openAPINullablesSetToNull, 'latest_release');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('latest_release', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable latest_release cannot be null');
         }
         $this->container['latest_release'] = $latest_release;
 

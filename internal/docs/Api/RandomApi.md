@@ -207,7 +207,7 @@ $apiInstance = new OpenAPI\Client\Api\RandomApi(
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
-$post_answerbook_ask_request = new \OpenAPI\Client\Model\PostAnswerbookAskRequest(); // \OpenAPI\Client\Model\PostAnswerbookAskRequest | 
+$post_answerbook_ask_request = new \OpenAPI\Client\Model\PostAnswerbookAskRequest(); // \OpenAPI\Client\Model\PostAnswerbookAskRequest
 
 try {
     $result = $apiInstance->postAnswerbookAsk($post_answerbook_ask_request);
